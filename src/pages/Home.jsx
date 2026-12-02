@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import FallingText from '../components/FallingText'
@@ -1342,14 +1343,9 @@ function Home() {
           </p>
 
           <div className="hero-banner__actions">
-            <a
-              href="https://trellisco.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--primary"
-            >
-              Try Trellisco
-            </a>
+            <Link to="/t-erp-login" className="btn btn--primary">
+              Try TrelliscoERP
+            </Link>
             <a
               href="https://wa.me/917591907003"
               target="_blank"

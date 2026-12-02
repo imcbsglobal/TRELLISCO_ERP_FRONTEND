@@ -1507,7 +1507,22 @@ export default function Nav() {
 
         <div className="nav__right">
           <Link className="nav__terp-login" to="/t-erp-login">
-            Book a free demo
+            Free Trail
+
+            <svg
+              viewBox="0 0 12 8"
+              width="12"
+              height="8"
+            >
+              <path
+                d="M1 4h10M7 1l4 3-4 3"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </Link>
 
           <Link className="nav__contact" to="/contact">
