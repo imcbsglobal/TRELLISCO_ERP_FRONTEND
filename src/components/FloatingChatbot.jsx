@@ -39,7 +39,7 @@ const SOFTWARE_QUESTION = 'Which software do you want to know about?'
 const SUPPORT_QUESTION = 'How do I contact support?'
 
 // Brands shown when the user taps "Which software..."
-const SOFTWARE_OPTIONS = ['Trellisco Suite', 'Melone Suite', 'Claudius', 'Venukart']
+const SOFTWARE_OPTIONS = ['Trellisco Suite']
 
 const QUICK_QUESTIONS = [
   'What is Trellisco?',
@@ -66,11 +66,6 @@ const KB = [
     keywords: ['trellisco suite'],
     answer: 'The Trellisco Suite has three products. Which one would you like to know about?',
     options: ['Trellisco HRMS', 'Trellisco CRM', 'Trellis Asset'],
-  },
-  {
-    keywords: ['melone suite'],
-    answer: 'The Melone Suite has three point-of-sale and booking products. Which one would you like to know about?',
-    options: ['Melone Lite', 'Melone POS', 'Melone Stay'],
   },
 
   /* ── Products ── */

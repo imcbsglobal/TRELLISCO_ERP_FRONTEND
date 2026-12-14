@@ -7,9 +7,6 @@ import HeroImg from '../assets/Trellisco ERP Laptop Dashboard Illustration.png'
 import AboutImg from '../assets/ChatGPT Image Sep 12, 2026, 04_26_49 PM.png'
 import ShowcaseImg from '../assets/ChatGPT Image Sep 14, 2026, 11_36_58 AM.png'
 import HrmsLogo from '../assets/Trellisco logo 2.png'
-import HospitalityLogo from '../assets/MELONE PNG (1) (1).png'
-import PropertyLogo from '../assets/image.png'
-import GymLogo from '../assets/cluadius icon W-01 (1).png'
 import PlatformFeatures from './PlatformFeatures'
 import PromoVideoPlayer from './Promovideoplayer'
 import './Home.scss'
@@ -47,55 +44,6 @@ const ABOUT_INDUSTRIES = [
         <circle cx="9" cy="8.5" r="3.2" stroke="currentColor" strokeWidth="1.8" />
         <path d="M3 19c.4-3.2 2.8-5 6-5s5.6 1.8 6 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         <path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.4c2 .6 3.2 2.1 3.5 4.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </AboutIcon>
-    ),
-  },
-  {
-    key: 'hospitality',
-    logo: HospitalityLogo,
-    title: 'Hospitality',
-    accent: '#f4923b',
-    tint: '#fdf1de',
-    text: 'Keep orders, inventory, staff schedules, and reports moving without leaving the floor.',
-    includes: ['Orders', 'Inventory', 'Staff'],
-    href: 'https://trelliscoerp.com/MELONE/',
-    icon: (
-      <AboutIcon>
-        <path d="M3.5 17.5h17M5 17.5a7 7 0 0 1 14 0" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M12 7.5V10M10.5 7.5h3M3 20.5h18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </AboutIcon>
-    ),
-  },
-  {
-    key: 'property',
-    logo: PropertyLogo,
-    title: 'Property',
-    accent: '#1fa37e',
-    tint: '#e3f9ef',
-    text: 'Track units, tenants, and maintenance requests across your whole portfolio.',
-    includes: ['Units', 'Tenants', 'Maintenance'],
-    href: 'https://trelliscoerp.com/VENUEKART/',
-    icon: (
-      <AboutIcon>
-        <path d="M5 20.5V5.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M15 10.5h3a1 1 0 0 1 1 1v9M3.5 20.5h17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M8.5 8h3M8.5 11.5h3M8.5 15h3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </AboutIcon>
-    ),
-  },
-  {
-    key: 'gym',
-    logo: GymLogo,
-    title: 'Gym',
-    accent: '#e2461f',
-    hover: '#76ff03', // fluorescent green on hover
-    hoverInk: '#10200a',
-    tint: '#fde9e3',
-    text: 'Handle class scheduling, memberships, and check-ins without a whiteboard.',
-    includes: ['Classes', 'Memberships', 'Check-ins'],
-    href: 'https://claudius.in/',
-    icon: (
-      <AboutIcon>
-        <path d="M3 10v4M6 7.5v9M18 7.5v9M21 10v4M6 12h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </AboutIcon>
     ),
   },

@@ -2,18 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import TrelliscoLogo from "../assets/Trellisco logo 2.png";
 import HrImg from "../assets/Hr.png";
-// import CrmImg from "../assets/ChatGPTT Image Sep 16, 2026, 10_40_36 AM.png"; // hidden
 // import AssetImg from "../assets/ChatGPT Image Sep 16, 2026, 10_44_40 AM.png"; // hidden
-import ClaudesImg from "../assets/ChatGPT Image Sep 14, 2026, 10_23_27 AM.png";
-import MeloneLiteImg from "../assets/ChatGPT Image Sep 16, 2026, 11_09_30 AM.png";
-import VenukartImg from "../assets/ChatGPT Image Sep 14, 2026, 10_39_24 AM.png";
 import ImsImg from "../assets/Cheerful Warehouse Robot Inventory Scene.png";
-import MeloneLogo from "../assets/MELONE PNG (1) (1).png";
-import ClaudesLogo from "../assets/cluadius icon W-01 (1).png";
-import VenukartLogo from "../assets/image.png";
-// NEW: Tixelise assets (add these two files to ../assets)
-import TixeliseLogo from "../assets/tixelise-logo.png";
-import TixeliseImg from "../assets/tixelise-preview.png";
 import { fetchActiveAnnouncement } from "../api/announcements";
 import AnnouncementText from "./AnnouncementText";
 import "./Nav.scss";
@@ -76,14 +66,13 @@ const PRODUCTS = [
     ],
     previewChartLabel: "Attendance Overview",
   },
-  /* HIDDEN: Trellisco CRM (uncomment to show again)
   {
     key: "crm",
     name: "Trellisco CRM",
     eyebrow: "Trellisco Suite",
     desc: "Track leads, deals, and customer relationships in one pipeline built for fast-moving sales teams.",
     accent: "#1a5690",
-    link: "https://trellisco.in/",
+    link: "https://trelliscoerp.com/CRM/",
     badge: {
       text: "Built for Sales Teams",
       color: "#1a5690",
@@ -134,7 +123,6 @@ const PRODUCTS = [
     ],
     previewChartLabel: "Call Activity Overview",
   },
-  */
   /* HIDDEN: Trellis Asset (uncomment to show again)
   {
     key: "asset",
@@ -549,42 +537,7 @@ const GROUPS = [
     tagline: "Integrated suite for modern businesses",
     logo: TrelliscoLogo,
     // items: ["hrms", "crm", "asset", "ims"], // CRM & Asset hidden
-    items: ["hrms", "ims"],
-  },
-  {
-    key: "melone",
-    label: "Melone",
-    slogan: "Seamless Restaurant Reservations and Management.",
-    tagline: "Suite for logistics, media & hospitality",
-    logo: MeloneLogo,
-    // items: ["late", "pose", "stay"], // Melone Lite hidden
-    // items: ["pose", "stay"], // Melone Stay hidden
-    items: ["pose"],
-  },
-  {
-    key: "claudes",
-    label: "Claudius",
-    slogan: "Intelligent Gym Management Solutions.",
-    tagline: "Gym management for fitness businesses",
-    logo: ClaudesLogo,
-    items: ["claudes"],
-  },
-  {
-    key: "cart",
-    label: "Venuekart",
-    slogan: "Smart and Efficient Property Management.",
-    tagline: "Multi-vendor commerce platform",
-    logo: VenukartLogo,
-    items: ["cart"],
-  },
-  // NEW: Tixelise brand, directly under Venuekart
-  {
-    key: "tixelise",
-    label: "Tixelise",
-    slogan: "Complete Event Management and Ticketing Solutions.",
-    tagline: "Event ticketing platform",
-    logo: TixeliseLogo,
-    items: ["tixelise"],
+    items: ["hrms", "crm", "ims"],
   },
 ];
 
@@ -598,15 +551,8 @@ const IMAGE_ONLY_PANELS = {};
 
 const PREVIEW_IMAGES = {
   hrms: HrImg,
-  // crm: CrmImg, // Trellisco CRM hidden
   // asset: AssetImg, // Trellis Asset hidden
   ims: ImsImg,
-  // late: MeloneLiteImg, // Melone Lite hidden
-  pose: MeloneLiteImg,
-  // stay: MeloneLiteImg, // Melone Stay hidden
-  cart: VenukartImg,
-  claudes: ClaudesImg,
-  tixelise: TixeliseImg,
 };
 
 const NAV_LINKS = [

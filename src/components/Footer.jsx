@@ -9,8 +9,6 @@ const FOOTER_LINKS = [
       { label: "Trellisco HRMS", href: "https://trellisco.in/" },
       { label: "Trellisco CRM", href: "#" },
       { label: "Trellis Asset", href: "#" },
-      { label: "Cluadius", href: "#" },
-      { label: "Venukart", href: "#" },
     ],
   },
   {

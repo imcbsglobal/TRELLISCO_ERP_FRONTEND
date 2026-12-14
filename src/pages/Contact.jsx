@@ -119,7 +119,7 @@ export default function Contact() {
           <span className="contact__kicker">Contact</span>
           <h1 className="contact__title">Let's talk about your business</h1>
           <p className="contact__subtitle">
-            Have a question about Trellisco HRMS, CRM, Melone, Cluadius, or Venukart? Send us a
+            Have a question about Trellisco HRMS or CRM? Send us a
             message and our team will get back to you shortly.
           </p>
         </section>
