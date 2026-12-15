@@ -89,6 +89,26 @@ const normaliseName = (value) => String(value || "").toUpperCase().replace(/[^A-
 // The license API creates records and rejects duplicates with a 500, so a license
 // that already exists for this address is remembered for the rest of the tab.
 const LICENSE_CACHE_PREFIX = "terp-license:"
+const WORKSPACE_CACHE_PREFIX = "terp-workspace:"
+
+function readCachedWorkspace(email) {
+  try {
+    const raw = window.sessionStorage.getItem(WORKSPACE_CACHE_PREFIX + String(email).toLowerCase())
+    const cached = raw ? JSON.parse(raw) : null
+    return cached?.projects ? cached : null
+  } catch {
+    return null
+  }
+}
+
+function cacheWorkspace(email, workspace) {
+  if (!workspace?.projects?.length) return
+  try {
+    window.sessionStorage.setItem(WORKSPACE_CACHE_PREFIX + String(email).toLowerCase(), JSON.stringify(workspace))
+  } catch {
+    // Session storage may be unavailable in private browsing.
+  }
+}
 
 function readCachedLicense(email) {
   try {
@@ -153,12 +173,15 @@ export default function TERPLogin() {
   const createdHereRef = useRef(false)
   const [googleUser, setGoogleUser] = useState(null)
   const [setupStep, setSetupStep] = useState(1)
+  const [companyStep, setCompanyStep] = useState(1)
   const [projects, setProjects] = useState([])
   // Countries come from Central Master's financial-year register; the select is
   // disabled until they arrive so nothing invalid can be picked.
   const [countries, setCountries] = useState([])
   const [loadingCountries, setLoadingCountries] = useState(true)
   const [selectedProjects, setSelectedProjects] = useState([])
+  const [projectMenuOpen, setProjectMenuOpen] = useState(false)
+  const [cartOpen, setCartOpen] = useState(false)
   // Projects the operator picked without a package; they are highlighted and
   // scrolled to so the missing select cannot hide below the fold.
   const [incompleteProjects, setIncompleteProjects] = useState([])
@@ -326,6 +349,9 @@ export default function TERPLogin() {
     if (!candidate.includes("@")) return
     let cancelled = false
 
+    const cachedWorkspace = readCachedWorkspace(candidate)
+    if (cachedWorkspace) setWorkspace(cachedWorkspace)
+
     // The ticks only need the license register, so the cards are marked as soon
     // as it lands; the company name and place follow with the directory.
     setCheckingWorkspace(true)
@@ -340,6 +366,7 @@ export default function TERPLogin() {
         // added in this tab appears and a removed one stops showing.
         projects,
       }))
+      cacheWorkspace(candidate, { clientId: candidate, projects })
     }
 
     findClientWorkspace(candidate, tickOwnedProjects)
@@ -362,6 +389,7 @@ export default function TERPLogin() {
           place: current?.place || found.place || "",
           projects: found.projects || [],
         }))
+        cacheWorkspace(candidate, found)
         setCompany((current) => {
           const filled = {
             ...current,
@@ -413,6 +441,12 @@ export default function TERPLogin() {
   const updateProjectPackage = (projectName, packageName) => {
     setSelectedProjects((current) => current.map((item) => item.project === projectName ? { ...item, package: packageName } : item))
     if (packageName) setIncompleteProjects((current) => current.filter((name) => name !== projectName))
+  }
+
+  const openCart = () => {
+    setError("")
+    setProjectMenuOpen(false)
+    setCartOpen(true)
   }
 
   // Every added project needs its own package before the license can be built.
@@ -537,15 +571,20 @@ export default function TERPLogin() {
           setSetupStep(2)
           return
         }
+        // Returning clients already have a complete company record, so reuse it
+        // and create only the newly selected project without showing the form.
         await runSignup(stored)
       } catch (lookupError) {
         setError(getNetworkError(lookupError, "the company register"))
+        setCompanyStep(1)
+        setSetupStep(2)
       } finally {
         setSubmitting(false)
       }
       return
     }
 
+    setCompanyStep(1)
     setSetupStep(2)
   }
 
@@ -739,10 +778,35 @@ export default function TERPLogin() {
 
   const submit = (event) => {
     event.preventDefault()
+    if (setupStep !== 2 || companyStep !== 2) return
     return runSignup()
   }
 
   // `stored` is set when the client is returning and their company details were
+  const continueCompanyDetails = () => {
+    setError("")
+    const missing = {}
+    if (!company.name.trim()) missing.name = "Enter the company name."
+    if (!company.place.trim()) missing.place = "Enter the place."
+    if (!company.country.trim()) missing.country = "Select the country the license applies to."
+    if (!company.contact_no.trim()) missing.contact_no = "Enter the contact number."
+    else if (company.contact_no.length !== 10) missing.contact_no = "Enter a valid 10-digit number, for example 1234567890."
+    if (!company.addressLine1.trim()) missing.addressLine1 = "Enter the street address."
+    if (!company.district.trim()) missing.district = "Enter the district."
+    if (!company.state.trim()) missing.state = "Enter the state."
+
+    if (Object.keys(missing).length) {
+      setFieldErrors(missing)
+      setError(Object.values(missing)[0])
+      const first = COMPANY_FIELDS.find((field) => missing[field])
+      requestAnimationFrame(() => document.getElementById(COMPANY_FIELD_IDS[first])?.focus())
+      return
+    }
+
+    setFieldErrors({})
+    setCompanyStep(2)
+  }
+
   // read from Central Master instead of typed here. Nothing on the form was
   // asked, so only what the license API itself needs is required.
   const runSignup = async (stored = null) => {
@@ -994,9 +1058,18 @@ export default function TERPLogin() {
           return
         }
 
-        // Same exit as the credentials popup's Done button: the project is already
-        // on their account, so the signup is over and the wizard returns home.
-        navigate("/")
+        // Keep returning customers on the project page so they can add another
+        // product without signing in or navigating through setup again.
+        setSelectedProjects([])
+        setIncompleteProjects([])
+        setCartOpen(false)
+        setSetupStep(1)
+        setSuccess(
+          `Added ${addedProjects.join(", ")} to ${companyName}.` +
+            (updatedLogins ? ` Switched on for ${updatedLogins} existing login${updatedLogins > 1 ? "s" : ""}.` : ""),
+        )
+        resetTerpRegisters()
+        findClientWorkspace(email).then((found) => { if (found) setWorkspace(found) }).catch(() => {})
         return
       }
 
@@ -1135,16 +1208,38 @@ export default function TERPLogin() {
             <small className="terp-login__privacy">Your Google identity is used only to start your Trellisco setup.</small>
           </div>
         ) : (
-        <form className="terp-login__setup-form" onSubmit={submit}>
+        <form className="terp-login__setup-form" onSubmit={(event) => event.preventDefault()}>
           <div className="terp-login__flow-status"><span className="terp-login__flow-dot">✓</span><span><small>Google authentication complete</small><b>{googleUser.email}</b></span><span className="terp-login__flow-next">Step {currentStep} of {totalSteps}</span></div>
           {setupStep === 1 ? (
             <div className="terp-login__product-block">
-              <div className="terp-login__section"><div><span className="terp-login__number">1</span><h3>Build your Trellisco suite</h3><span className="terp-login__selection-count">{tickedOwned ? `${tickedOwned} active · ${selectedProjects.length} new` : `${selectedProjects.length} selected`}</span></div><p>{checkingWorkspace && !tickedOwned ? "Checking which projects you already own…" : workspaceError || (tickedOwned ? "Your active projects are ticked below — add another project to extend the suite." : "Select projects and a package for each.")}</p></div>
+              <div className="terp-login__section terp-login__section--with-cart"><div><span className="terp-login__number">1</span><h3>{cartOpen ? "Your project cart" : "Build your Trellisco suite"}</h3><span className="terp-login__selection-count">{tickedOwned ? `${tickedOwned} active · ${selectedProjects.length} new` : `${selectedProjects.length} selected`}</span></div><button className={`terp-login__cart-button${selectedProjects.length ? " has-items" : ""}`} type="button" onClick={openCart} aria-label={`Open project cart, ${selectedProjects.length} selected`}><span aria-hidden="true">🛒</span>{selectedProjects.length > 0 && <b>{selectedProjects.length}</b>}</button><p>{checkingWorkspace && !tickedOwned ? "Checking which projects you already own…" : workspaceError || (tickedOwned ? "Your active projects are ticked below — add another project to extend the suite." : "Select projects and a package for each.")}</p></div>
               {workspace && <div className="terp-login__workspace"><b>{workspace.companyName || workspace.clientId}</b><small>{workspace.projects.length ? `${workspace.projects.join(", ")} ${workspace.projects.length > 1 ? "are" : "is"} already active and ticked below.` : "This client is already registered."} Your company details are already on file, so only the new project is added — nothing is asked again.</small></div>}
+              {cartOpen ? <div className="terp-login__cart-page">
+                <div className="terp-login__cart-heading"><span className="terp-login__cart-icon" aria-hidden="true">🛒</span><div><h4>Selected projects</h4><p>Review each package before continuing.</p></div></div>
+                {!selectedProjects.length ? <div className="terp-login__empty-cart"><strong>Your cart is empty</strong><span>Choose a project below to add it to your suite.</span></div> : <div className="terp-login__cart-items">{selectedProjects.map((selected) => {
+                  const item = projects.find((project) => project.name === selected.project)
+                  const incomplete = incompleteProjects.includes(selected.project)
+                  return <article className={`terp-login__cart-item${incomplete ? " is-incomplete" : ""}`} key={selected.project}>
+                    <span className="terp-login__project-icon">{selected.project.charAt(0).toUpperCase()}</span><div className="terp-login__cart-copy"><b>{selected.project}</b><small>{selected.package || "Package not selected"}</small></div>
+                    <button type="button" className="terp-login__remove-project" onClick={() => toggleProject(item)} aria-label={`Remove ${selected.project}`}>×</button>
+                  </article>
+                })}</div>}
+                <div className="terp-login__cart-actions"><button className="terp-login__back-to-projects" type="button" onClick={() => setCartOpen(false)}>＋ Add another project</button><button className="terp-login__next" type="button" onClick={continueToCompany} disabled={submitting}>{workspace ? (submitting ? "Adding the project…" : "Add project to my account") : "Continue to company details"} <span>→</span></button></div>
+              </div> : <>
+              <div className="terp-login__project-picker">
+                <button type="button" className="terp-login__project-picker-trigger" onClick={() => setProjectMenuOpen((open) => !open)} aria-expanded={projectMenuOpen}><span className="terp-login__picker-symbol">＋</span><span><b>Add a project</b><small>Choose from all Trellisco products</small></span><span className={`terp-login__picker-chevron${projectMenuOpen ? " is-open" : ""}`}>⌄</span></button>
+                {projectMenuOpen && <div className="terp-login__project-menu" onWheel={(event) => event.stopPropagation()}>{projects.filter((item) => !ownedProjects.has(normaliseName(item.name))).length ? projects.filter((item) => !ownedProjects.has(normaliseName(item.name))).map((item) => {
+                  const selected = selectedProjects.some((entry) => entry.project === item.name)
+                  return <button type="button" key={item.name} className={`terp-login__project-option${selected ? " is-selected" : ""}`} onClick={() => { toggleProject(item); setProjectMenuOpen(false) }}><span className="terp-login__project-icon">{item.name.charAt(0).toUpperCase()}</span><span><b>{item.name}</b><small>{selected ? "Added to cart" : "Tap to add project"}</small></span><span className="terp-login__option-check">{selected ? "✓" : "+"}</span></button>
+                }) : <div className="terp-login__project-menu-empty">All available projects are already active.</div>}</div>}
+              </div>
+              {selectedProjects.length > 0 && <div className="terp-login__selected-heading"><span>Selected projects</span><small>{selectedProjects.length} in cart</small></div>}
               <div className="terp-login__project-grid">
                 {loadingProjects && <div className="terp-login__loading">Loading available projects…</div>}
                 {!loadingProjects && !projects.length && <div className="terp-login__loading">No projects are available right now.</div>}
-                {projects.map((item) => {
+                {selectedProjects.map((selectedProject) => {
+                  const item = projects.find((project) => project.name === selectedProject.project)
+                  if (!item) return null
                   const selected = selectedProjects.find((entry) => entry.project === item.name)
                   const owned = ownedProjects.has(normaliseName(item.name))
                   const incomplete = incompleteProjects.includes(item.name)
@@ -1166,14 +1261,16 @@ export default function TERPLogin() {
                   </article>
                 })}
               </div>
-              <button className="terp-login__next" type="button" onClick={continueToCompany} disabled={submitting}>{workspace ? (submitting ? "Adding the project…" : "Add project to my account") : "Continue to company details"} <span>→</span></button>
+              {selectedProjects.length > 0 && <button className="terp-login__next" type="button" onClick={openCart}>Review cart <span>→</span></button>}
+              </>}
             </div>
           ) : (
           <div className="terp-login__company-block">
-              <div className="terp-login__section"><div><span className="terp-login__number">2</span><h3>Company details</h3></div><p>Used for your Trellisco license, the admin login we send you and your Central Master company record.</p></div>
+              <div className="terp-login__section"><div><span className="terp-login__number">2</span><h3>Company details</h3><span className="terp-login__substep">Part {companyStep} of 2</span></div><p>Used for your Trellisco license, the admin login we send you and your Central Master company record.</p><span className="terp-login__company-note">The Google address you signed in with becomes your Trellisco client ID and admin login.</span></div>
               {/* The form is grouped the way the register stores it: who the
                   company is, where it is registered, its statutory numbers and
                   its branding. Each group is a two-column grid from 640px. */}
+              {companyStep === 1 ? <>
               <div className="terp-login__group">
                 <h4 className="terp-login__group-title">Business details</h4>
                 <div className="terp-login__fields">
@@ -1256,11 +1353,6 @@ export default function TERPLogin() {
                     />
                     {fieldErrors.contact_no && <span className="terp-login__field-error" id="terp-company-contact-error">{fieldErrors.contact_no}</span>}
                   </div>
-                  <div className="terp-login__field terp-login__field--wide">
-                    <label htmlFor="terp-company-email">Email</label>
-                    <input id="terp-company-email" type="email" name="email" value={googleUser?.email || ""} readOnly aria-readonly="true" aria-describedby="terp-company-email-hint" title="This is the address you signed in with" />
-                    <span className="terp-login__hint" id="terp-company-email-hint">The Google address you signed in with — it becomes your Trellisco client id and admin login.</span>
-                  </div>
                 </div>
               </div>
 
@@ -1334,6 +1426,7 @@ export default function TERPLogin() {
                 </div>
               </div>
 
+              </> : <>
               <div className="terp-login__group">
                 <h4 className="terp-login__group-title">Tax &amp; referral</h4>
                 <div className="terp-login__fields">
@@ -1426,7 +1519,8 @@ export default function TERPLogin() {
                   </div>
                 </div>
               </div>
-              <div className="terp-login__form-actions"><button className="terp-login__back" type="button" onClick={() => { setError(""); setFieldErrors({}); setSetupStep(1) }}>← Back</button><button className="terp-login__submit" type="submit" disabled={submitting}>{submitting ? "Creating license…" : "Create license"}</button></div>
+              </>}
+              <div className="terp-login__form-actions">{companyStep === 1 ? <><button className="terp-login__back" type="button" onClick={() => { setError(""); setFieldErrors({}); setSetupStep(1) }}>← Back</button><button className="terp-login__submit" type="button" onClick={continueCompanyDetails}>Next <span>→</span></button></> : <><button className="terp-login__back" type="button" onClick={() => { setError(""); setFieldErrors({}); setCompanyStep(1) }}>← Back</button><button className="terp-login__submit" type="button" onClick={submit} disabled={submitting}>{submitting ? "Creating license…" : "Create license"}</button></>}</div>
             </div>
           )}
         </form>

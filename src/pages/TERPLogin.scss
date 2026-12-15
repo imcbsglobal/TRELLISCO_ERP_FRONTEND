@@ -590,6 +590,53 @@ $bp-xl: 1280px; // centred page, roomier gutters
     white-space: nowrap;
   }
 
+  &__section--with-cart {
+    position: relative;
+    padding-right: 3.25rem;
+  }
+
+  &__cart-button {
+    position: absolute;
+    top: -0.2rem;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #dbe6f7;
+    border-radius: 13px;
+    background: #fff;
+    color: $blue-dark;
+    font-size: 1.08rem;
+    cursor: pointer;
+    box-shadow: 0 5px 14px -8px rgba(31, 77, 157, 0.55);
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    @include focus-ring;
+
+    &:hover,
+    &.has-items {
+      border-color: #8eb4f4;
+      background: #f1f6ff;
+    }
+
+    &:hover { transform: translateY(-1px); }
+
+    b {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: linear-gradient(135deg, $blue, $violet);
+      color: #fff;
+      font-size: 0.62rem;
+    }
+  }
+
   // ── Returning customer ─────────────────────────────────────────────────────
   &__workspace {
     display: grid;
@@ -610,6 +657,254 @@ $bp-xl: 1280px; // centred page, roomier gutters
       color: #4a7a61;
       font-size: 0.71rem;
       line-height: 1.5;
+    }
+  }
+
+  &__project-picker {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 0.95rem;
+  }
+
+  &__project-picker-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 64px;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #cfe0f8;
+    border-radius: 15px;
+    background: linear-gradient(180deg, #fff, #f8fbff);
+    color: $ink;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    @include focus-ring;
+
+    > span:nth-child(2) {
+      display: grid;
+      gap: 0.16rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    b { font-size: 0.85rem; }
+    small { color: $muted; font-size: 0.7rem; }
+  }
+
+  &__picker-symbol,
+  &__cart-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: linear-gradient(140deg, #eaf2ff, #f1edff);
+    color: $blue-dark;
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+
+  &__picker-chevron {
+    color: $blue-dark;
+    font-size: 1.3rem;
+    transition: transform 0.18s ease;
+    &.is-open { transform: rotate(180deg); }
+  }
+
+  &__project-menu {
+    position: absolute;
+    z-index: 5;
+    // The picker sits low in the setup card on desktop. Opening upward keeps
+    // the full menu in view and avoids making the whole page scroll just to
+    // reach the last project.
+    bottom: calc(100% + 0.45rem);
+    right: 0;
+    left: 0;
+    display: grid;
+    max-height: min(320px, 42vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding: 0.35rem;
+    border: 1px solid #d6e3f5;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 18px 35px -18px rgba(22, 54, 105, 0.5);
+  }
+
+  // The project menu intentionally floats beyond the setup panel when there
+  // are many products. The card's default clipping would hide the lower rows.
+  &__card:has(&__project-menu) {
+    overflow: visible;
+  }
+
+  &__project-option {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.55rem;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: $ink;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    > span:nth-child(2) {
+      display: grid;
+      gap: 0.1rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    b { font-size: 0.82rem; }
+    small { color: $muted; font-size: 0.66rem; }
+
+    &:hover:not(:disabled), &.is-selected { background: #f3f7ff; }
+    &.is-owned {
+      border: 1px solid #b9e5cd;
+      background: linear-gradient(90deg, #e9f9f0, #f5fcf8);
+      cursor: default;
+
+      .terp-login__project-icon {
+        border-color: #bfe5cf;
+        background: #d8f3e4;
+        color: $green-dark;
+      }
+
+      b { color: #176c4b; }
+      small { color: #368064; font-weight: 700; }
+      .terp-login__option-check {
+        border-color: #39a975;
+        background: #1d9565;
+        color: #fff;
+      }
+    }
+    &:disabled { opacity: 0.82; }
+  }
+
+  &__owned-badge {
+    flex: 0 0 auto;
+    padding: 0.22rem 0.45rem;
+    border: 1px solid #b7dfc9;
+    border-radius: 999px;
+    background: #fff;
+    color: #24744f;
+    font-size: 0.58rem;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  &__option-check {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #d5e1f1;
+    border-radius: 8px;
+    color: $blue-dark;
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  &__selected-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 0.55rem;
+    color: $ink-soft;
+    font-size: 0.72rem;
+    font-weight: 800;
+
+    small { color: $muted-soft; font-weight: 600; }
+  }
+
+  &__cart-page {
+    padding: 0.2rem 0 0;
+    animation: terp-step-in 0.35s ease both;
+  }
+
+  &__cart-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+
+    h4 { margin: 0; color: $ink; font-size: 0.96rem; }
+    p { margin: 0.2rem 0 0; color: $muted; font-size: 0.7rem; }
+  }
+
+  &__cart-icon { font-size: 1.05rem; }
+
+  &__cart-items { display: grid; gap: 0.55rem; }
+
+  &__cart-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem;
+    border: 1px solid #dfe9f7;
+    border-radius: 13px;
+    background: #fff;
+    &.is-incomplete { border-color: #e6a49f; background: #fff8f7; }
+  }
+
+  &__cart-copy { display: grid; flex: 1; gap: 0.15rem; min-width: 0; b { font-size: 0.82rem; } small { color: $blue-dark; font-size: 0.68rem; font-weight: 700; } }
+
+
+  &__remove-project {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 8px;
+    background: #f4f7fc;
+    color: $muted;
+    font-size: 1.15rem;
+    cursor: pointer;
+    &:hover { background: #fff0ef; color: $red; }
+  }
+
+  &__empty-cart {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1.35rem;
+    border: 1px dashed #cbd9ec;
+    border-radius: 14px;
+    background: #fbfdff;
+    text-align: center;
+    strong { color: $ink; font-size: 0.84rem; }
+    span { color: $muted; font-size: 0.7rem; }
+  }
+
+  &__cart-actions { display: grid; gap: 0.65rem; margin-top: 1rem; }
+
+  &__back-to-projects {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid #d8e4f5;
+    border-radius: 11px;
+    background: #fff;
+    color: $blue-dark;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  @media (max-width: #{$bp-sm - 1px}) {
+    // On short/narrow screens there is usually more room below the trigger.
+    // Keep the dropdown from covering the step heading in that layout.
+    &__project-menu {
+      top: calc(100% + 0.45rem);
+      bottom: auto;
+      max-height: min(300px, 44vh);
     }
   }
 
@@ -1846,4 +2141,517 @@ $bp-xl: 1280px; // centred page, roomier gutters
   .terp-login__back {
     transition: none;
   }
+}
+
+// ── Minimal setup skin ──────────────────────────────────────────────────────
+// Keep the interaction states, but make the page feel calmer and easier to
+// scan: one neutral surface, restrained borders, and a single blue action.
+.terp-login {
+  background: #f7f9fc;
+
+  &::before,
+  &::after {
+    opacity: 0;
+    animation: none;
+  }
+
+  &__intro {
+    gap: 0.5rem;
+
+    h1 { font-weight: 750; }
+  }
+
+  &__eyebrow {
+    box-shadow: none;
+    background: #fff;
+  }
+
+  &__card {
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border-color: #e3e8f0;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(24, 43, 76, 0.07);
+  }
+
+  &__card-head { margin-bottom: 1rem; }
+  &__mark { width: 40px; height: 40px; border-radius: 11px; box-shadow: none; }
+  &__progress { height: 4px; margin-bottom: 1rem; }
+  &__progress span { box-shadow: none; background: $blue; }
+
+  &__flow-status,
+  &__workspace,
+  &__product-block,
+  &__group {
+    box-shadow: none;
+  }
+
+  &__flow-status { border-color: #dfeee6; background: #f4fbf7; }
+
+  &__product-block {
+    padding: 1rem;
+    border-color: #e7ebf2;
+    border-radius: 15px;
+    background: #fff;
+  }
+
+  &__workspace {
+    border-left-width: 2px;
+    border-radius: 10px;
+    background: #f5fbf7;
+  }
+
+  &__section { margin-bottom: 0.75rem; }
+  &__section p { color: #7b8799; }
+  &__selection-count { background: #f4f7fb; color: #49617d; }
+
+  &__project-picker-trigger {
+    min-height: 56px;
+    border-color: #dce4ef;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  &__project-menu {
+    padding: 0.25rem;
+    border-color: #dce4ef;
+    border-radius: 12px;
+    box-shadow: 0 12px 24px rgba(24, 43, 76, 0.12);
+  }
+
+  &__project-option {
+    min-height: 54px;
+    border-radius: 9px;
+  }
+
+  &__project,
+  &__cart-item {
+    border-radius: 12px;
+    box-shadow: none;
+  }
+
+  &__project:hover { transform: none; box-shadow: none; }
+  &__next { box-shadow: none; background: $blue; }
+  &__next:hover { box-shadow: none; filter: brightness(1.04); }
+  &__cart-button { box-shadow: none; }
+
+  &__mascot { opacity: 0.78; }
+}
+
+// Compact controls for the products step. These intentionally reduce vertical
+// space without shrinking text below comfortable tap/read sizes.
+.terp-login--setup {
+  .terp-login__card {
+    padding: clamp(0.85rem, 2.3vw, 1.35rem);
+  }
+
+  .terp-login__card-head {
+    margin-bottom: 0.75rem;
+  }
+
+  .terp-login__flow-status {
+    min-height: 48px;
+    margin-bottom: 0.75rem;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .terp-login__product-block {
+    padding: 0.75rem;
+  }
+
+  .terp-login__section {
+    margin-bottom: 0.6rem;
+
+    p {
+      margin-top: 0.25rem;
+      font-size: 0.7rem;
+    }
+  }
+
+  .terp-login__workspace {
+    margin-bottom: 0.65rem;
+    padding: 0.55rem 0.7rem 0.55rem 0.8rem;
+
+    small { font-size: 0.67rem; }
+  }
+
+  .terp-login__project-picker {
+    margin-bottom: 0.65rem;
+  }
+
+  .terp-login__project-picker-trigger {
+    min-height: 50px;
+    padding: 0.5rem 0.65rem;
+    gap: 0.55rem;
+
+    b { font-size: 0.8rem; }
+    small { font-size: 0.66rem; }
+  }
+
+  .terp-login__picker-symbol {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 1.05rem;
+  }
+
+  .terp-login__project-menu {
+    // Restore the original downward dropdown flow.
+    position: static;
+    z-index: auto;
+    margin-top: 0.45rem;
+    transform: none;
+    max-height: none;
+    overflow: visible;
+    scrollbar-gutter: auto;
+    box-shadow: none;
+  }
+
+  .terp-login__project-option {
+    min-height: 46px;
+    padding: 0.4rem;
+    gap: 0.5rem;
+
+    b { font-size: 0.78rem; }
+    small { font-size: 0.63rem; }
+  }
+
+  .terp-login__project-option .terp-login__project-icon,
+  .terp-login__cart-item .terp-login__project-icon {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 0.78rem;
+  }
+
+  .terp-login__selected-heading {
+    margin-bottom: 0.4rem;
+  }
+
+  .terp-login__project {
+    max-width: 430px;
+    padding: 0.3rem;
+  }
+
+  .terp-login__project-select {
+    min-height: 38px;
+    gap: 0.5rem;
+  }
+
+  .terp-login__package {
+    gap: 0.25rem;
+    margin-top: 0.4rem;
+    padding-top: 0.4rem;
+    font-size: 0.64rem;
+
+    select {
+      min-height: 36px;
+      padding: 0.3rem 1.7rem 0.3rem 0.55rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+    }
+  }
+
+  .terp-login__next {
+    min-height: 46px;
+    margin-top: 0.75rem;
+    padding-block: 0.45rem;
+  }
+}
+
+// Polished project popover: opaque, centered on the trigger, and visually
+// separated from the form behind it.
+.terp-login--setup {
+  .terp-login__project-menu {
+    padding: 0.45rem;
+    border: 1px solid #cbd9ed;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 22px 42px -20px rgba(31, 68, 127, 0.48), 0 5px 14px rgba(31, 68, 127, 0.1);
+    animation: none;
+  }
+
+  .terp-login__project-option {
+    position: relative;
+    min-height: 48px;
+    padding: 0.42rem 0.5rem;
+    border: 1px solid transparent;
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+
+    &:hover:not(:disabled) {
+      border-color: #d7e4fa;
+      background: #f5f8ff;
+      transform: translateX(2px);
+    }
+
+    &.is-selected {
+      border-color: #c6d8fa;
+      background: #edf4ff;
+    }
+
+    &.is-owned {
+      border-color: #b9e5cd;
+      background: #eaf9f1;
+    }
+  }
+
+  .terp-login__option-check {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 0.8rem;
+  }
+
+  .terp-login__project-option:not(.is-selected):not(.is-owned) .terp-login__option-check {
+    color: #2f6fe0;
+    border-color: #c9daf5;
+  }
+}
+
+@keyframes terp-project-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+// Ensure every project row has a solid surface. This prevents the page grid or
+// card background from showing through the gaps in the open catalogue.
+.terp-login--setup .terp-login__project-menu {
+  background-color: #fff !important;
+  background-image: none;
+  opacity: 1;
+  backdrop-filter: none;
+  isolation: isolate;
+}
+
+.terp-login--setup .terp-login__project-option {
+  background-color: #fff;
+  box-shadow: inset 0 -1px 0 #edf1f7;
+}
+
+.terp-login--setup .terp-login__project-option:last-child {
+  box-shadow: none;
+}
+
+.terp-login--setup .terp-login__project-option.is-selected {
+  background-color: #edf4ff;
+}
+
+.terp-login--setup .terp-login__project-option.is-owned {
+  background-color: #eaf9f1;
+}
+
+.terp-login--setup .terp-login__substep {
+  margin-left: auto;
+  padding: 0.22rem 0.5rem;
+  border: 1px solid #dbe5f3;
+  border-radius: 999px;
+  background: #f7faff;
+  color: #718198;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.terp-login--setup .terp-login__company-note {
+  display: block;
+  margin: 0.35rem 0 0 2.3rem;
+  padding: 0.45rem 0.6rem;
+  border-left: 2px solid #b9cffa;
+  border-radius: 0 7px 7px 0;
+  background: #f6f9ff;
+  color: #607694;
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+// Compact company form: consistent field rhythm and smaller controls keep the
+// full details step readable without making it feel like a long questionnaire.
+.terp-login--setup {
+  .terp-login__company-block {
+    gap: 0.4rem;
+  }
+
+  .terp-login__company-block .terp-login__section {
+    margin-bottom: 0.35rem;
+  }
+
+  .terp-login__group {
+    gap: 0.4rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 11px;
+  }
+
+  .terp-login__group-title {
+    font-size: 0.62rem;
+  }
+
+  .terp-login__fields {
+    gap: 0.42rem 0.65rem;
+  }
+
+  .terp-login__field {
+    gap: 0.18rem;
+
+    > label {
+      font-size: 0.7rem;
+    }
+  }
+
+  .terp-login__field .terp-login__hint,
+  .terp-login__field-error {
+    font-size: 0.64rem;
+    line-height: 1.3;
+  }
+
+  .terp-login__group input,
+  .terp-login__group select {
+    min-height: 36px;
+    padding: 0.4rem 0.65rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
+  }
+
+  .terp-login__group select {
+    padding-right: 2.2rem;
+    background-position: right 0.7rem center;
+  }
+
+  .terp-login__logo {
+    min-height: 38px;
+    padding: 0.3rem 0.4rem;
+    border-radius: 9px;
+  }
+
+  .terp-login__logo input[type="file"] {
+    font-size: 0.7rem;
+  }
+
+  .terp-login__form-actions {
+    gap: 0.5rem;
+    margin-top: 0.05rem;
+  }
+}
+
+// Slightly smaller selected-project card without changing the surrounding
+// project section layout.
+.terp-login--setup .terp-login__project {
+  max-width: 390px;
+  padding: 0.42rem;
+}
+
+.terp-login--setup .terp-login__project-select {
+  min-height: 40px;
+}
+
+.terp-login--setup .terp-login__project .terp-login__project-icon {
+  flex-basis: 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.terp-login--setup .terp-login__project .terp-login__package {
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+}
+
+.terp-login--setup .terp-login__project .terp-login__package select {
+  width: min(100%, 280px);
+  min-height: 32px;
+  padding: 0.25rem 1.7rem 0.25rem 0.5rem;
+  border-radius: 8px;
+  background-position: right 0.6rem center;
+  font-size: 0.82rem;
+}
+
+// Compact first-step login view: the authentication screen only needs a short
+// welcome block and one action, so it should not fill the card with empty space.
+.terp-login:not(.terp-login--setup) {
+  .terp-login__card {
+    max-width: 680px;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+  }
+
+  .terp-login__card-head {
+    margin-bottom: 0.75rem;
+  }
+
+  .terp-login__auth-screen {
+    display: grid;
+    justify-items: center;
+    gap: 0.65rem;
+    padding: 0.25rem 0 0;
+    text-align: center;
+  }
+
+  .terp-login__auth-screen h3 {
+    margin-top: 0.25rem;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+  }
+
+  .terp-login__auth-screen > p {
+    max-width: 510px;
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .terp-login__auth-badge {
+    margin: 0;
+  }
+
+  .terp-login__google {
+    width: min(100%, 560px);
+    margin-top: 0.35rem;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+  }
+
+  .terp-login__google p {
+    margin-bottom: 0.55rem;
+  }
+
+  .terp-login__google-btn {
+    min-height: 44px;
+  }
+
+  .terp-login__privacy {
+    margin-top: 0.1rem;
+  }
+
+  .terp-login__mascot {
+    opacity: 0.72;
+  }
+}
+
+@media (min-width: $bp-lg) {
+  .terp-login:not(.terp-login--setup) {
+    align-items: start;
+    padding-block: 1.5rem 2rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__mascot {
+    width: min(100%, 190px);
+    margin-top: 0.75rem;
+  }
+}
+
+.terp-login--setup .terp-login__project-menu-empty {
+  padding: 0.85rem 0.7rem;
+  border-radius: 10px;
+  background: #f7fafc;
+  color: #718198;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
 }
