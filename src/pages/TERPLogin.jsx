@@ -46,6 +46,10 @@ const INITIAL_COMPANY = {
   state: "",
   gstNumber: "",
   panNumber: "",
+  taxRegistrationNumber: "",
+  tradeLicenseNumber: "",
+  vatIdentificationNumber: "",
+  commercialRegistrationNumber: "",
   referralCode: "",
   // Data URL of the picked image; only the base64 part is posted.
   logo: "",
@@ -54,7 +58,7 @@ const INITIAL_COMPANY = {
 
 // The company form is validated field by field: the order here decides which
 // input gets focus when the operator submits an incomplete form.
-const COMPANY_FIELDS = ["name", "place", "country", "contact_no", "addressLine1", "district", "state", "gstNumber", "panNumber"]
+const COMPANY_FIELDS = ["name", "place", "country", "contact_no", "addressLine1", "district", "state", "gstNumber", "panNumber", "taxRegistrationNumber", "tradeLicenseNumber", "vatIdentificationNumber", "commercialRegistrationNumber"]
 const COMPANY_FIELD_IDS = {
   name: "terp-company-name",
   place: "terp-company-place",
@@ -65,6 +69,10 @@ const COMPANY_FIELD_IDS = {
   state: "terp-company-state",
   gstNumber: "terp-company-gst",
   panNumber: "terp-company-pan",
+  taxRegistrationNumber: "terp-company-trn",
+  tradeLicenseNumber: "terp-company-trade-license",
+  vatIdentificationNumber: "terp-company-vatin",
+  commercialRegistrationNumber: "terp-company-cr",
   referralCode: "terp-company-referral",
 }
 
@@ -72,6 +80,14 @@ const COMPANY_FIELD_IDS = {
 // certificate, so they are validated in their canonical shape.
 const GST_PATTERN = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/
 const PAN_PATTERN = /^[A-Z]{5}[0-9]{4}[A-Z]$/
+const normaliseCountry = (value) => String(value || "").trim().toUpperCase()
+const isOman = (value) => normaliseCountry(value) === "OMAN"
+const isUae = (value) => ["UAE", "UNITED ARAB EMIRATES", "UNITED ARAB EMIRATES (UAE)"].includes(normaliseCountry(value))
+const specialTaxFields = (country) => {
+  if (isOman(country)) return { first: "vatIdentificationNumber", second: "commercialRegistrationNumber" }
+  if (isUae(country)) return { first: "taxRegistrationNumber", second: "tradeLicenseNumber" }
+  return { first: "gstNumber", second: "panNumber" }
+}
 // The register stores the logo as base64 in the request itself, so a huge image
 // would be uploaded twice (to the SPA request and to the register). 2 MB covers a
 // normal logo export while the encoded body stays around 2.7 MB. The label is
@@ -479,7 +495,8 @@ export default function TERPLogin() {
   // GSTIN and PAN are printed in capitals: folding as the operator types keeps
   // the value valid without asking them to hold shift.
   const updateCompanyCode = (field, maxLength) => (event) => {
-    const value = event.target.value.toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, maxLength)
+    const allowed = ["gstNumber", "panNumber"].includes(field) ? /[^0-9A-Z]/g : /[^0-9A-Z-]/g
+    const value = event.target.value.toUpperCase().replace(allowed, "").slice(0, maxLength)
     setCompany((current) => ({ ...current, [field]: value }))
     clearFieldError(field)
   }
@@ -640,6 +657,10 @@ export default function TERPLogin() {
     put("state", row?.state)
     put("gstNumber", statutoryNumber(row?.gst_number))
     put("panNumber", statutoryNumber(row?.pan_number))
+    put("taxRegistrationNumber", statutoryNumber(row?.tax_registration_number))
+    put("tradeLicenseNumber", statutoryNumber(row?.trade_license_number))
+    put("vatIdentificationNumber", statutoryNumber(row?.vat_identification_number))
+    put("commercialRegistrationNumber", statutoryNumber(row?.commercial_registration_number))
     put("referralCode", row?.referral_code)
 
     return stored
@@ -753,6 +774,10 @@ export default function TERPLogin() {
       referralCode: company.referralCode,
       gstNumber: company.gstNumber,
       panNumber: company.panNumber,
+      taxRegistrationNumber: company.taxRegistrationNumber,
+      tradeLicenseNumber: company.tradeLicenseNumber,
+      vatIdentificationNumber: company.vatIdentificationNumber,
+      commercialRegistrationNumber: company.commercialRegistrationNumber,
       addressLine1: company.addressLine1,
       addressLine2: company.addressLine2,
       city: company.place,
@@ -847,10 +872,11 @@ export default function TERPLogin() {
       // shape support will see on the certificate. The register has no use for
       // an empty value, so an omitted one is written as a placeholder there
       // (see buildCompanyPayload).
-      if (form.gstNumber.trim() && !GST_PATTERN.test(form.gstNumber.trim())) {
+      const taxFields = specialTaxFields(form.country)
+      if (taxFields.first === "gstNumber" && form.gstNumber.trim() && !GST_PATTERN.test(form.gstNumber.trim())) {
         missing.gstNumber = "Enter a valid 15-character GSTIN, for example 32AAACA1234A1Z5."
       }
-      if (form.panNumber.trim() && !PAN_PATTERN.test(form.panNumber.trim())) {
+      if (taxFields.second === "panNumber" && form.panNumber.trim() && !PAN_PATTERN.test(form.panNumber.trim())) {
         missing.panNumber = "Enter a valid 10-character PAN, for example AAACA1234A."
       }
     }
@@ -1430,42 +1456,39 @@ export default function TERPLogin() {
               <div className="terp-login__group">
                 <h4 className="terp-login__group-title">Tax &amp; referral</h4>
                 <div className="terp-login__fields">
-                  <div className="terp-login__field">
-                    <label htmlFor="terp-company-gst">GST number <span className="terp-login__optional">Optional</span></label>
-                    <input
-                      id="terp-company-gst"
-                      name="gstNumber"
-                      value={company.gstNumber}
-                      onChange={updateCompanyCode("gstNumber", 15)}
-                      placeholder="32AAACA1234A1Z5"
-                      autoComplete="off"
-                      autoCapitalize="characters"
-                      spellCheck="false"
-                      enterKeyHint="next"
-                      maxLength="15"
-                      aria-invalid={fieldErrors.gstNumber ? true : undefined}
-                      aria-describedby={fieldErrors.gstNumber ? "terp-company-gst-error" : undefined}
-                    />
-                    {fieldErrors.gstNumber && <span className="terp-login__field-error" id="terp-company-gst-error">{fieldErrors.gstNumber}</span>}
-                  </div>
-                  <div className="terp-login__field">
-                    <label htmlFor="terp-company-pan">PAN number <span className="terp-login__optional">Optional</span></label>
-                    <input
-                      id="terp-company-pan"
-                      name="panNumber"
-                      value={company.panNumber}
-                      onChange={updateCompanyCode("panNumber", 10)}
-                      placeholder="AAACA1234A"
-                      autoComplete="off"
-                      autoCapitalize="characters"
-                      spellCheck="false"
-                      enterKeyHint="next"
-                      maxLength="10"
-                      aria-invalid={fieldErrors.panNumber ? true : undefined}
-                      aria-describedby={fieldErrors.panNumber ? "terp-company-pan-error" : undefined}
-                    />
-                    {fieldErrors.panNumber && <span className="terp-login__field-error" id="terp-company-pan-error">{fieldErrors.panNumber}</span>}
-                  </div>
+                  {(() => {
+                    const taxFields = specialTaxFields(company.country)
+                    const first = taxFields.first === "gstNumber"
+                      ? { id: "terp-company-gst", name: "gstNumber", label: "GST number", placeholder: "32AAACA1234A1Z5", maxLength: 15 }
+                      : taxFields.first === "taxRegistrationNumber"
+                        ? { id: "terp-company-trn", name: "taxRegistrationNumber", label: "Tax Registration Number (TRN)", placeholder: "TRN-ACME-0001", maxLength: 64 }
+                        : { id: "terp-company-vatin", name: "vatIdentificationNumber", label: "VAT Identification Number (VATIN)", placeholder: "VATIN-ACME-0001", maxLength: 64 }
+                    const second = taxFields.second === "panNumber"
+                      ? { id: "terp-company-pan", name: "panNumber", label: "PAN number", placeholder: "AAACA1234A", maxLength: 10 }
+                      : taxFields.second === "tradeLicenseNumber"
+                        ? { id: "terp-company-trade-license", name: "tradeLicenseNumber", label: "Trade License Number", placeholder: "TL-ACME-0001", maxLength: 64 }
+                        : { id: "terp-company-cr", name: "commercialRegistrationNumber", label: "Commercial Registration Number (CR)", placeholder: "CR-ACME-0001", maxLength: 64 }
+                    return [first, second].map((field) => (
+                      <div className="terp-login__field" key={field.name}>
+                        <label htmlFor={field.id}>{field.label} <span className="terp-login__optional">Optional</span></label>
+                        <input
+                          id={field.id}
+                          name={field.name}
+                          value={company[field.name]}
+                          onChange={updateCompanyCode(field.name, field.maxLength)}
+                          placeholder={field.placeholder}
+                          autoComplete="off"
+                          autoCapitalize="characters"
+                          spellCheck="false"
+                          enterKeyHint="next"
+                          maxLength={field.maxLength}
+                          aria-invalid={fieldErrors[field.name] ? true : undefined}
+                          aria-describedby={fieldErrors[field.name] ? `${field.id}-error` : undefined}
+                        />
+                        {fieldErrors[field.name] && <span className="terp-login__field-error" id={`${field.id}-error`}>{fieldErrors[field.name]}</span>}
+                      </div>
+                    ))
+                  })()}
                   <div className="terp-login__field terp-login__field--wide">
                     <label htmlFor="terp-company-referral">Referral code <span className="terp-login__optional">Optional</span></label>
                     <input
