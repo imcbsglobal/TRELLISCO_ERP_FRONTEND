@@ -3275,6 +3275,156 @@ $bp-xl: 1280px; // centred page, roomier gutters
   }
 }
 
+// Mobile safety net.  The desktop refinements above intentionally come later
+// in this file, so keep the phone layout explicit at the end of the cascade.
+// This prevents long labels, native file controls, and the project catalogue
+// from creating a horizontal page or trapping the form inside a fixed card.
+@media (max-width: #{$bp-lg - 1px}) {
+  html,
+  body,
+  #root {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .terp-login {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+  }
+
+  .terp-login__intro,
+  .terp-login__card,
+  .terp-login__setup-form,
+  .terp-login__product-block,
+  .terp-login__company-block,
+  .terp-login__group,
+  .terp-login__fields {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .terp-login__card-head {
+    min-width: 0;
+
+    > div {
+      min-width: 0;
+    }
+
+    h2,
+    p {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .terp-login__auth-screen,
+  .terp-login__google {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .terp-login__auth-screen > p,
+  .terp-login__privacy,
+  .terp-login__hint,
+  .terp-login__field-error,
+  .terp-login__workspace small,
+  .terp-login__workspace-card,
+  .terp-login__section p,
+  .terp-login__cart-heading p {
+    overflow-wrap: anywhere;
+  }
+
+  .terp-login__auth-benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+
+    span {
+      min-width: 0;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding-inline: 0.25rem;
+      text-align: center;
+    }
+
+    small {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+  }
+
+  .terp-login__section--with-cart > div {
+    min-width: 0;
+    padding-right: 0.25rem;
+  }
+
+  .terp-login__section--with-cart h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .terp-login__selection-count {
+    flex: 0 1 auto;
+    max-width: 42%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .terp-login__project-menu {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .terp-login__project-option,
+  .terp-login__project-select,
+  .terp-login__cart-item,
+  .terp-login__logo {
+    min-width: 0;
+  }
+
+  .terp-login__project-copy,
+  .terp-login__cart-copy,
+  .terp-login__logo-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .terp-login__project-copy b,
+  .terp-login__cart-copy b {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .terp-login__logo {
+    flex-wrap: wrap;
+
+    input[type="file"] {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  .terp-login__logo-name {
+    flex: 1 1 8rem;
+  }
+
+  .terp-login__form-actions,
+  .terp-login__cart-actions {
+    width: 100%;
+  }
+
+  .terp-login__submit,
+  .terp-login__back,
+  .terp-login__next,
+  .terp-login__back-to-projects {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
 // Compact desktop refinement for the first-step login screen.
 @media (min-width: $bp-lg) {
   .terp-login:not(.terp-login--setup) {
