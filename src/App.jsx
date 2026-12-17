@@ -18,7 +18,7 @@ function RequireAuth({ children }) {
 
 function ChatbotGate() {
   const { pathname } = useLocation()
-  const hideChatbot = pathname === '/login' || pathname.startsWith('/admin')
+  const hideChatbot = pathname === '/login' || pathname === '/t-erp-login' || pathname.startsWith('/admin')
   return hideChatbot ? null : <FloatingChatbot />
 }
 
