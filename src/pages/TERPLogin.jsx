@@ -106,6 +106,32 @@ const normaliseName = (value) => String(value || "").toUpperCase().replace(/[^A-
 // that already exists for this address is remembered for the rest of the tab.
 const LICENSE_CACHE_PREFIX = "terp-license:"
 const WORKSPACE_CACHE_PREFIX = "terp-workspace:"
+const TERP_PROGRESS_STORAGE_KEY = "terp-login-progress"
+
+function readTerpProgress() {
+  try {
+    const raw = window.sessionStorage.getItem(TERP_PROGRESS_STORAGE_KEY)
+    return raw ? JSON.parse(raw) : null
+  } catch {
+    return null
+  }
+}
+
+function writeTerpProgress(progress) {
+  try {
+    window.sessionStorage.setItem(TERP_PROGRESS_STORAGE_KEY, JSON.stringify(progress))
+  } catch {
+    // Session storage may be unavailable in private browsing.
+  }
+}
+
+function clearTerpProgress() {
+  try {
+    window.sessionStorage.removeItem(TERP_PROGRESS_STORAGE_KEY)
+  } catch {
+    // Nothing to clean up.
+  }
+}
 
 function readCachedWorkspace(email) {
   try {
@@ -182,25 +208,26 @@ function loadGoogleScript() {
 
 export default function TERPLogin() {
   const navigate = useNavigate()
+  const savedProgress = readTerpProgress()
   const googleButtonRef = useRef(null)
   const licenseRef = useRef(null)
   // True when licenseRef holds a license this page just created, not one restored
   // from sessionStorage: only the latter has to be checked against T-ERP again.
   const createdHereRef = useRef(false)
-  const [googleUser, setGoogleUser] = useState(null)
-  const [setupStep, setSetupStep] = useState(1)
-  const [companyStep, setCompanyStep] = useState(1)
+  const [googleUser, setGoogleUser] = useState(savedProgress?.googleUser || null)
+  const [setupStep, setSetupStep] = useState(savedProgress?.setupStep || 1)
+  const [companyStep, setCompanyStep] = useState(savedProgress?.companyStep || 1)
   const [projects, setProjects] = useState([])
   // Countries come from Central Master's financial-year register; the select is
   // disabled until they arrive so nothing invalid can be picked.
   const [countries, setCountries] = useState([])
   const [loadingCountries, setLoadingCountries] = useState(true)
-  const [selectedProjects, setSelectedProjects] = useState([])
+  const [selectedProjects, setSelectedProjects] = useState(savedProgress?.selectedProjects || [])
   const [projectMenuOpen, setProjectMenuOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
   // Projects the operator picked without a package; they are highlighted and
   // scrolled to so the missing select cannot hide below the fold.
-  const [incompleteProjects, setIncompleteProjects] = useState([])
+  const [incompleteProjects, setIncompleteProjects] = useState(savedProgress?.incompleteProjects || [])
   const projectCardRefs = useRef(new Map())
   // Filled in when the signed-in Gmail already exists in the T-ERP client list.
   const [workspace, setWorkspace] = useState(null)
@@ -213,7 +240,7 @@ export default function TERPLogin() {
   // Set when the register could not be read: without it nothing can be ticked,
   // and staying silent made a failed lookup look like "you own nothing".
   const [workspaceError, setWorkspaceError] = useState("")
-  const [company, setCompany] = useState(INITIAL_COMPANY)
+  const [company, setCompany] = useState({ ...INITIAL_COMPANY, ...(savedProgress?.company || {}) })
   // Messages keyed by the company field they belong to, so the form marks
   // exactly which input is missing instead of showing one combined error.
   const [fieldErrors, setFieldErrors] = useState({})
@@ -225,6 +252,17 @@ export default function TERPLogin() {
   const [modalOpen, setModalOpen] = useState(false)
   const [delivery, setDelivery] = useState({ whatsapp: { state: "idle" }, email: { state: "idle" } })
   const [retrying, setRetrying] = useState({ whatsapp: false, email: false })
+
+  useEffect(() => {
+    writeTerpProgress({
+      googleUser,
+      setupStep,
+      companyStep,
+      selectedProjects,
+      incompleteProjects,
+      company,
+    })
+  }, [googleUser, setupStep, companyStep, selectedProjects, incompleteProjects, company])
 
   useEffect(() => {
     let cancelled = false
@@ -726,6 +764,7 @@ export default function TERPLogin() {
   // operator lands back on the home page instead of an empty wizard.
   const finishSetup = () => {
     closeModal()
+    clearTerpProgress()
     navigate("/")
   }
 
@@ -1238,7 +1277,7 @@ export default function TERPLogin() {
           <div className="terp-login__flow-status"><span className="terp-login__flow-dot">✓</span><span><small>Google authentication complete</small><b>{googleUser.email}</b></span><span className="terp-login__flow-next">Step {currentStep} of {totalSteps}</span></div>
           {setupStep === 1 ? (
             <div className="terp-login__product-block">
-              <div className="terp-login__section terp-login__section--with-cart"><div><span className="terp-login__number">1</span><h3>{cartOpen ? "Your project cart" : "Build your Trellisco suite"}</h3><span className="terp-login__selection-count">{tickedOwned ? `${tickedOwned} active · ${selectedProjects.length} new` : `${selectedProjects.length} selected`}</span></div><button className={`terp-login__cart-button${selectedProjects.length ? " has-items" : ""}`} type="button" onClick={openCart} aria-label={`Open project cart, ${selectedProjects.length} selected`}><span aria-hidden="true">🛒</span>{selectedProjects.length > 0 && <b>{selectedProjects.length}</b>}</button><p>{checkingWorkspace && !tickedOwned ? "Checking which projects you already own…" : workspaceError || (tickedOwned ? "Your active projects are ticked below — add another project to extend the suite." : "Select projects and a package for each.")}</p></div>
+              <div className="terp-login__section terp-login__section--with-cart"><button className="terp-login__back terp-login__back--wizard" type="button" onClick={() => { setError(""); setFieldErrors({}); setGoogleUser(null); setSetupStep(1); setCompanyStep(1) }}>← Back</button><div><span className="terp-login__number">1</span><h3>{cartOpen ? "Your project cart" : "Build your Trellisco suite"}</h3><span className="terp-login__selection-count">{tickedOwned ? `${tickedOwned} active · ${selectedProjects.length} new` : `${selectedProjects.length} selected`}</span></div><button className={`terp-login__cart-button${selectedProjects.length ? " has-items" : ""}`} type="button" onClick={openCart} aria-label={`Open project cart, ${selectedProjects.length} selected`}><span aria-hidden="true">🛒</span>{selectedProjects.length > 0 && <b>{selectedProjects.length}</b>}</button><p>{checkingWorkspace && !tickedOwned ? "Checking which projects you already own…" : workspaceError || (tickedOwned ? "Your active projects are ticked below — add another project to extend the suite." : "Select projects and a package for each.")}</p></div>
               {workspace && <div className="terp-login__workspace"><b>{workspace.companyName || workspace.clientId}</b><small>{workspace.projects.length ? `${workspace.projects.join(", ")} ${workspace.projects.length > 1 ? "are" : "is"} already active and ticked below.` : "This client is already registered."} Your company details are already on file, so only the new project is added — nothing is asked again.</small></div>}
               {cartOpen ? <div className="terp-login__cart-page">
                 <div className="terp-login__cart-heading"><span className="terp-login__cart-icon" aria-hidden="true">🛒</span><div><h4>Selected projects</h4><p>Review each package before continuing.</p></div></div>
@@ -1292,7 +1331,6 @@ export default function TERPLogin() {
             </div>
           ) : (
           <div className="terp-login__company-block">
-              <div className="terp-login__section"><div><span className="terp-login__number">2</span><h3>Company details</h3><span className="terp-login__substep">Part {companyStep} of 2</span></div><p>Used for your Trellisco license, the admin login we send you and your Central Master company record.</p><span className="terp-login__company-note">The Google address you signed in with becomes your Trellisco client ID and admin login.</span></div>
               {/* The form is grouped the way the register stores it: who the
                   company is, where it is registered, its statutory numbers and
                   its branding. Each group is a two-column grid from 640px. */}

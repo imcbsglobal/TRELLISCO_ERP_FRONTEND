@@ -3649,3 +3649,283 @@ $bp-xl: 1280px; // centred page, roomier gutters
     margin-top: 0.6rem;
   }
 }
+
+// Small-content pass only: keep the setup card dimensions unchanged.
+@media (min-width: $bp-lg) {
+  .terp-login.terp-login--setup .terp-login__card-head {
+    gap: 0.55rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 1.25rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__card-head p {
+    margin-bottom: 0;
+    font-size: 0.62rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__card-head h2 {
+    font-size: 1.25rem;
+    line-height: 1.08;
+  }
+
+  .terp-login.terp-login--setup .terp-login__progress {
+    height: 3px;
+    margin-bottom: 0.65rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status {
+    min-height: 42px;
+    margin: 0.55rem 0 0.65rem;
+    padding: 0.38rem 0.6rem;
+    border-radius: 10px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-dot {
+    width: 22px;
+    height: 22px;
+    font-size: 0.72rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status small {
+    font-size: 0.55rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status b {
+    font-size: 0.68rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-next {
+    padding: 0.28rem 0.5rem;
+    font-size: 0.6rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__section {
+    margin-bottom: 0.4rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__section h3 {
+    font-size: 1.2rem;
+    line-height: 1.1;
+  }
+
+  .terp-login.terp-login--setup .terp-login__section p {
+    margin-top: 0.12rem;
+    font-size: 0.68rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__selection-count,
+  .terp-login.terp-login--setup .terp-login__cart-button {
+    font-size: 0.62rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker {
+    margin-bottom: 0.4rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger {
+    min-height: 44px;
+    gap: 0.45rem;
+    padding: 0.36rem 0.55rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__picker-symbol {
+    flex-basis: 25px;
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    font-size: 0.9rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger b {
+    font-size: 0.72rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger small {
+    font-size: 0.58rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__picker-chevron {
+    font-size: 0.8rem;
+  }
+}
+
+// Small-content pass for the Google login card only. The outer card remains
+// exactly the same size and position.
+@media (min-width: $bp-lg) {
+  .terp-login:not(.terp-login--setup) .terp-login__card-head {
+    gap: 0.55rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 1.25rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__card-head p {
+    margin-bottom: 0;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__card-head h2 {
+    font-size: 1.25rem;
+    line-height: 1.08;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__progress {
+    height: 3px;
+    margin-bottom: 0.7rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-screen {
+    gap: 0.55rem;
+    padding-top: 0.85rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-badge {
+    padding: 0.42rem 0.75rem;
+    font-size: 0.68rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-badge span {
+    width: 18px;
+    height: 18px;
+    font-size: 0.62rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-screen h3 {
+    margin-top: 0.35rem;
+    font-size: 1.65rem;
+    line-height: 1.1;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-screen > p {
+    max-width: 500px;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google {
+    width: min(100%, 570px);
+    margin-top: 0.55rem;
+    padding: 0.9rem 0.9rem 1rem;
+    border-radius: 16px;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google p {
+    margin-bottom: 0.45rem;
+    font-size: 0.78rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google-btn {
+    min-height: 46px;
+    border-radius: 11px;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google-label {
+    font-size: 0.82rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__privacy {
+    margin-top: 0.25rem;
+    font-size: 0.68rem;
+  }
+}
+
+// Keep the fixed setup card, but allow every company field to be reached inside
+// the form instead of clipping the lower sections or creating page scrolling.
+@media (min-width: $bp-lg) {
+  .terp-login.terp-login--setup .terp-login__setup-form {
+    min-height: 0;
+    max-height: calc(100% - 3.2rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0.35rem;
+    scrollbar-width: thin;
+    scrollbar-color: #9dbbf0 transparent;
+  }
+
+  .terp-login.terp-login--setup .terp-login__setup-form::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__setup-form::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: transparent;
+  }
+
+  .terp-login.terp-login--setup .terp-login__setup-form::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #9dbbf0;
+  }
+
+  .terp-login.terp-login--setup .terp-login__company-block {
+    min-width: 0;
+    padding-bottom: 0.5rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__group {
+    min-width: 0;
+  }
+
+  // Validation text can increase the form height. Keep navigation reachable.
+  .terp-login.terp-login--setup .terp-login__form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin-top: 0.55rem;
+    padding: 0.6rem 0 0.15rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 30%);
+  }
+
+  .terp-login.terp-login--setup .terp-login__form-actions button {
+    position: relative;
+    z-index: 21;
+  }
+
+  .terp-login.terp-login--setup .terp-login__setup-form:has(.terp-login__company-block) {
+    position: relative;
+    padding-bottom: 3.8rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__setup-form:has(.terp-login__company-block) .terp-login__company-block {
+    padding-bottom: 4.25rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__setup-form:has(.terp-login__company-block) .terp-login__form-actions {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    min-height: 3.25rem;
+    margin: 0;
+    padding: 0.55rem 0 0.1rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 28%);
+  }
+}
+
+@media (min-width: $bp-lg) {
+  .terp-login.terp-login--setup .terp-login__back--wizard {
+    flex: 0 0 auto;
+    min-height: 28px;
+    margin: 0;
+    padding: 0.25rem 0.45rem;
+    border: 1px solid #dbe5f3;
+    border-radius: 7px;
+    background: #fff;
+    color: #49617d;
+    font-size: 0.64rem;
+    font-weight: 700;
+  }
+}
+
