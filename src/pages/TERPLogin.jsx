@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import mascotImage from "../assets/ChatGPT Image Sep 25, 2026, 01_38_19 PM.png"
 import CredentialsModal from "../components/CredentialsModal"
 import {
@@ -207,9 +207,12 @@ function loadGoogleScript() {
 }
 
 export default function TERPLogin() {
+  const location = useLocation()
   const navigate = useNavigate()
-  const savedProgress = readTerpProgress()
+  const freshStart = new URLSearchParams(location.search).get("fresh") === "1"
+  const savedProgress = freshStart ? null : readTerpProgress()
   const googleButtonRef = useRef(null)
+  const setupFormRef = useRef(null)
   const licenseRef = useRef(null)
   // True when licenseRef holds a license this page just created, not one restored
   // from sessionStorage: only the latter has to be checked against T-ERP again.
@@ -252,6 +255,41 @@ export default function TERPLogin() {
   const [modalOpen, setModalOpen] = useState(false)
   const [delivery, setDelivery] = useState({ whatsapp: { state: "idle" }, email: { state: "idle" } })
   const [retrying, setRetrying] = useState({ whatsapp: false, email: false })
+
+  const toggleProjectMenu = () => {
+    setProjectMenuOpen((open) => {
+      const nextOpen = !open
+      if (nextOpen) {
+        requestAnimationFrame(() => {
+          const container = setupFormRef.current
+          const trigger = container?.querySelector(".terp-login__project-picker-trigger")
+          if (!container || !trigger) return
+          const containerRect = container.getBoundingClientRect()
+          const triggerRect = trigger.getBoundingClientRect()
+          const centeredTop = container.scrollTop + (triggerRect.top - containerRect.top) - ((container.clientHeight - triggerRect.height) / 2)
+          container.scrollTo({ top: Math.max(0, centeredTop), behavior: "smooth" })
+        })
+      }
+      return nextOpen
+    })
+  }
+
+  useEffect(() => {
+    if (!freshStart) return
+    clearTerpProgress()
+    setGoogleUser(null)
+    setSetupStep(1)
+    setCompanyStep(1)
+    setSelectedProjects([])
+    setIncompleteProjects([])
+    setProjectMenuOpen(false)
+    setCartOpen(false)
+    setCompany(INITIAL_COMPANY)
+    setFieldErrors({})
+    setError("")
+    setSuccess("")
+    navigate("/t-erp-login", { replace: true })
+  }, [freshStart, navigate])
 
   useEffect(() => {
     writeTerpProgress({
@@ -724,13 +762,14 @@ export default function TERPLogin() {
     }
   }
 
-  const deliverEmail = async (target) => {
+  const deliverEmail = async (target, { interactive = false } = {}) => {
     setDelivery((current) => ({ ...current, email: { state: "pending" } }))
     try {
       await sendCredentialsEmail({
         to: target.email,
         subject: buildCredentialsSubject(target.companyName),
         body: credentialsMessage(target),
+        interactive,
       })
       setDelivery((current) => ({ ...current, email: { state: "sent" } }))
     } catch (deliveryError) {
@@ -748,7 +787,7 @@ export default function TERPLogin() {
   const retryEmail = async () => {
     if (!credentials) return
     setRetrying((current) => ({ ...current, email: true }))
-    await deliverEmail(credentials)
+    await deliverEmail(credentials, { interactive: true })
     setRetrying((current) => ({ ...current, email: false }))
   }
 
@@ -1269,16 +1308,25 @@ export default function TERPLogin() {
                 <span className="terp-login__google-label">Continue with Google</span>
                 <div className="terp-login__google-hit" ref={googleButtonRef} aria-label="Continue with Google" />
               </div>
+              <div className="terp-login__google-trust"><span><b>✓</b> Secure OAuth</span><span><b>⚡</b> One-click access</span><span><b>⌁</b> No password</span></div>
             </div>
             <small className="terp-login__privacy">Your Google identity is used only to start your Trellisco setup.</small>
+            <div className="terp-login__auth-benefits" aria-label="Trellisco setup benefits">
+              <span><b>✓</b><small>Secure sign-in</small></span>
+              <span><b>2</b><small>Quick setup</small></span>
+              <span><b>⌁</b><small>Workspace ready</small></span>
+            </div>
           </div>
         ) : (
-        <form className="terp-login__setup-form" onSubmit={(event) => event.preventDefault()}>
-          <div className="terp-login__flow-status"><span className="terp-login__flow-dot">✓</span><span><small>Google authentication complete</small><b>{googleUser.email}</b></span><span className="terp-login__flow-next">Step {currentStep} of {totalSteps}</span></div>
+        <form ref={setupFormRef} className="terp-login__setup-form" onSubmit={(event) => event.preventDefault()}>
+          {googleUser && <button className="terp-login__back terp-login__back--top" type="button" onClick={() => { setError(""); setFieldErrors({}); if (setupStep === 2 && companyStep === 2) setCompanyStep(1); else if (setupStep === 2) setSetupStep(1); else { setGoogleUser(null); setSetupStep(1); setCompanyStep(1) } }}>← Back</button>}
+          {setupStep === 1 && workspace && <div className="terp-login__workspace-card">
+            <div className="terp-login__workspace-card-heading"><div><small>Active workspace</small><b>{workspace.companyName || workspace.clientId}</b></div><span>{workspace.projects.length} active</span></div>
+            {workspace.projects.length > 0 ? <div className="terp-login__workspace-projects">{workspace.projects.map((project) => <span key={project}>{project}</span>)}</div> : <small className="terp-login__workspace-empty">No projects are active yet.</small>}
+          </div>}
           {setupStep === 1 ? (
             <div className="terp-login__product-block">
-              <div className="terp-login__section terp-login__section--with-cart"><button className="terp-login__back terp-login__back--wizard" type="button" onClick={() => { setError(""); setFieldErrors({}); setGoogleUser(null); setSetupStep(1); setCompanyStep(1) }}>← Back</button><div><span className="terp-login__number">1</span><h3>{cartOpen ? "Your project cart" : "Build your Trellisco suite"}</h3><span className="terp-login__selection-count">{tickedOwned ? `${tickedOwned} active · ${selectedProjects.length} new` : `${selectedProjects.length} selected`}</span></div><button className={`terp-login__cart-button${selectedProjects.length ? " has-items" : ""}`} type="button" onClick={openCart} aria-label={`Open project cart, ${selectedProjects.length} selected`}><span aria-hidden="true">🛒</span>{selectedProjects.length > 0 && <b>{selectedProjects.length}</b>}</button><p>{checkingWorkspace && !tickedOwned ? "Checking which projects you already own…" : workspaceError || (tickedOwned ? "Your active projects are ticked below — add another project to extend the suite." : "Select projects and a package for each.")}</p></div>
-              {workspace && <div className="terp-login__workspace"><b>{workspace.companyName || workspace.clientId}</b><small>{workspace.projects.length ? `${workspace.projects.join(", ")} ${workspace.projects.length > 1 ? "are" : "is"} already active and ticked below.` : "This client is already registered."} Your company details are already on file, so only the new project is added — nothing is asked again.</small></div>}
+              <div className="terp-login__section terp-login__section--with-cart"><div><span className="terp-login__number">1</span><h3>{cartOpen ? "Your project cart" : "Build your Trellisco suite"}</h3><span className="terp-login__selection-count">{tickedOwned ? `${tickedOwned} active · ${selectedProjects.length} new` : `${selectedProjects.length} selected`}</span></div><button className={`terp-login__cart-button${selectedProjects.length ? " has-items" : ""}`} type="button" onClick={openCart} aria-label={`Open project cart, ${selectedProjects.length} selected`}><span aria-hidden="true">🛒</span>{selectedProjects.length > 0 && <b>{selectedProjects.length}</b>}</button><p>{checkingWorkspace && !tickedOwned ? "Checking which projects you already own…" : workspaceError || (tickedOwned ? "Your active projects are ticked below — add another project to extend the suite." : "Select projects and a package for each.")}</p></div>
               {cartOpen ? <div className="terp-login__cart-page">
                 <div className="terp-login__cart-heading"><span className="terp-login__cart-icon" aria-hidden="true">🛒</span><div><h4>Selected projects</h4><p>Review each package before continuing.</p></div></div>
                 {!selectedProjects.length ? <div className="terp-login__empty-cart"><strong>Your cart is empty</strong><span>Choose a project below to add it to your suite.</span></div> : <div className="terp-login__cart-items">{selectedProjects.map((selected) => {
@@ -1292,7 +1340,7 @@ export default function TERPLogin() {
                 <div className="terp-login__cart-actions"><button className="terp-login__back-to-projects" type="button" onClick={() => setCartOpen(false)}>＋ Add another project</button><button className="terp-login__next" type="button" onClick={continueToCompany} disabled={submitting}>{workspace ? (submitting ? "Adding the project…" : "Add project to my account") : "Continue to company details"} <span>→</span></button></div>
               </div> : <>
               <div className="terp-login__project-picker">
-                <button type="button" className="terp-login__project-picker-trigger" onClick={() => setProjectMenuOpen((open) => !open)} aria-expanded={projectMenuOpen}><span className="terp-login__picker-symbol">＋</span><span><b>Add a project</b><small>Choose from all Trellisco products</small></span><span className={`terp-login__picker-chevron${projectMenuOpen ? " is-open" : ""}`}>⌄</span></button>
+                <button type="button" className="terp-login__project-picker-trigger" onClick={toggleProjectMenu} aria-expanded={projectMenuOpen}><span className="terp-login__picker-symbol">＋</span><span><b>Add a project</b><small>Choose from all Trellisco products</small></span><span className={`terp-login__picker-chevron${projectMenuOpen ? " is-open" : ""}`}>⌄</span></button>
                 {projectMenuOpen && <div className="terp-login__project-menu" onWheel={(event) => event.stopPropagation()}>{projects.filter((item) => !ownedProjects.has(normaliseName(item.name))).length ? projects.filter((item) => !ownedProjects.has(normaliseName(item.name))).map((item) => {
                   const selected = selectedProjects.some((entry) => entry.project === item.name)
                   return <button type="button" key={item.name} className={`terp-login__project-option${selected ? " is-selected" : ""}`} onClick={() => { toggleProject(item); setProjectMenuOpen(false) }}><span className="terp-login__project-icon">{item.name.charAt(0).toUpperCase()}</span><span><b>{item.name}</b><small>{selected ? "Added to cart" : "Tap to add project"}</small></span><span className="terp-login__option-check">{selected ? "✓" : "+"}</span></button>
@@ -1581,7 +1629,7 @@ export default function TERPLogin() {
                 </div>
               </div>
               </>}
-              <div className="terp-login__form-actions">{companyStep === 1 ? <><button className="terp-login__back" type="button" onClick={() => { setError(""); setFieldErrors({}); setSetupStep(1) }}>← Back</button><button className="terp-login__submit" type="button" onClick={continueCompanyDetails}>Next <span>→</span></button></> : <><button className="terp-login__back" type="button" onClick={() => { setError(""); setFieldErrors({}); setCompanyStep(1) }}>← Back</button><button className="terp-login__submit" type="button" onClick={submit} disabled={submitting}>{submitting ? "Creating license…" : "Create license"}</button></>}</div>
+              <div className="terp-login__form-actions">{companyStep === 1 ? <button className="terp-login__submit" type="button" onClick={continueCompanyDetails}>Next <span>→</span></button> : <button className="terp-login__submit" type="button" onClick={submit} disabled={submitting}>{submitting ? "Creating license…" : "Create license"}</button>}</div>
             </div>
           )}
         </form>

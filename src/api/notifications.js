@@ -188,7 +188,7 @@ function describeGoogleAuthError(code, detail) {
   return base
 }
 
-async function requestAccessToken() {
+async function requestAccessToken({ prompt = "" } = {}) {
   if (!GMAIL_CLIENT_ID) throw new Error(NOT_CONFIGURED)
   if (cachedToken && cachedToken.expiresAt > Date.now() + 60_000) return cachedToken.value
 
@@ -227,7 +227,7 @@ async function requestAccessToken() {
     // prompt: "" makes Google reuse an existing grant silently, so the send is
     // automatic after the first consent. The first time (or when a popup is
     // blocked) it surfaces as an error the operator can retry with a click.
-    tokenClient.requestAccessToken({ prompt: "" })
+    tokenClient.requestAccessToken({ prompt })
   })
 }
 
@@ -282,8 +282,8 @@ function buildRawMessage({ to, cc, subject, body }) {
   return toBase64Url(mime)
 }
 
-export async function sendMailViaGmail({ to, cc = MAIL_CC, subject, body }) {
-  const token = await requestAccessToken()
+export async function sendMailViaGmail({ to, cc = MAIL_CC, subject, body, prompt = "" }) {
+  const token = await requestAccessToken({ prompt })
   const response = await fetch(GMAIL_SEND_ENDPOINT, {
     method: "POST",
     headers: {
@@ -408,7 +408,7 @@ async function sendMailViaRelay({ to, cc = MAIL_CC, subject, body }) {
  * mailbox password the SMTP server rejects) must not end the delivery attempt:
  * the next one is tried and only the combined reason is reported.
  */
-export async function sendCredentialsEmail({ to, cc = MAIL_CC, subject, body }) {
+export async function sendCredentialsEmail({ to, cc = MAIL_CC, subject, body, interactive = false }) {
   if (!to) throw new Error("No customer email address is available.")
 
   const failures = []
@@ -431,7 +431,7 @@ export async function sendCredentialsEmail({ to, cc = MAIL_CC, subject, body }) 
 
   if (GMAIL_CLIENT_ID) {
     const sent = await attempt("Gmail", async () => {
-      await sendMailViaGmail({ to, cc, subject, body })
+      await sendMailViaGmail({ to, cc, subject, body, prompt: interactive ? "consent" : "" })
       return { transport: "gmail" }
     })
     if (sent) return sent

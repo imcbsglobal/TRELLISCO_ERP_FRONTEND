@@ -1291,7 +1291,7 @@ function Home() {
           </p>
 
           <div className="hero-banner__actions">
-            <Link to="/t-erp-login" className="btn btn--primary">
+            <Link to="/t-erp-login?fresh=1" className="btn btn--primary">
               Try TrelliscoERP
             </Link>
             <a

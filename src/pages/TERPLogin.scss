@@ -50,6 +50,212 @@ $bp-xl: 1280px; // centred page, roomier gutters
   }
 }
 
+// Final compact sizing for the open project catalogue.
+@media (min-width: $bp-lg) {
+  .terp-login.terp-login--setup .terp-login__project-menu {
+    padding: 0.28rem;
+    border-radius: 11px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-option {
+    min-height: 32px;
+    gap: 0.32rem;
+    padding: 0.16rem 0.3rem;
+    border-radius: 6px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-option .terp-login__project-icon {
+    flex-basis: 21px;
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    font-size: 0.62rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-option .terp-login__project-copy b {
+    font-size: 0.64rem;
+    line-height: 1.1;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-option .terp-login__project-copy small {
+    margin-top: 0.02rem;
+    font-size: 0.52rem;
+    line-height: 1.1;
+  }
+
+  .terp-login.terp-login--setup .terp-login__option-check {
+    flex-basis: 19px;
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
+    font-size: 0.6rem;
+  }
+}
+
+// Give the first login view a balanced, purposeful composition inside the
+// full-height card instead of leaving the lower half visually empty.
+@media (min-width: $bp-lg) {
+  .terp-login:not(.terp-login--setup) .terp-login__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-screen {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 1.25rem 1.5rem 2rem;
+    isolation: isolate;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-screen::before {
+    position: absolute;
+    right: -5rem;
+    bottom: -8rem;
+    z-index: -1;
+    width: 22rem;
+    height: 22rem;
+    border: 1px solid rgba(74, 130, 235, 0.12);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(225, 237, 255, 0.72), rgba(255, 255, 255, 0) 68%);
+    content: "";
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-screen > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-screen h3 {
+    margin-top: 0.85rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google {
+    width: min(100%, 520px);
+    margin-top: 1rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__privacy {
+    margin-top: 0.8rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, 520px);
+    gap: 0.55rem;
+    margin-top: 1.2rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-benefits span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 38px;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid #e1eaf7;
+    border-radius: 10px;
+    background: rgba(249, 251, 255, 0.86);
+    color: #5a7092;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-benefits b {
+    display: inline-grid;
+    width: 19px;
+    height: 19px;
+    place-items: center;
+    border-radius: 6px;
+    background: #edf4ff;
+    color: #2f6fe0;
+    font-size: 0.62rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-benefits small {
+    font-size: 0.6rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #d6e4ff;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f5f8ff 0%, #fff 48%, #f3efff 100%);
+    box-shadow: 0 16px 30px -24px rgba(49, 91, 190, 0.55);
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google::before,
+  .terp-login:not(.terp-login--setup) .terp-login__google::after {
+    position: absolute;
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google::before {
+    top: -2.5rem;
+    right: -1.5rem;
+    width: 8rem;
+    height: 8rem;
+    background: rgba(112, 87, 240, 0.1);
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google::after {
+    bottom: -3.5rem;
+    left: -2rem;
+    width: 7rem;
+    height: 7rem;
+    background: rgba(36, 161, 232, 0.1);
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google > p,
+  .terp-login:not(.terp-login--setup) .terp-login__google-btn,
+  .terp-login:not(.terp-login--setup) .terp-login__google-trust {
+    position: relative;
+    z-index: 1;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google > p {
+    color: #263e69;
+    font-weight: 800;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google-btn {
+    border-color: #d4e2fb;
+    box-shadow: 0 10px 20px -14px rgba(40, 91, 190, 0.75);
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google-trust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 0.7rem;
+    margin-top: 0.72rem;
+    color: #6d7fa0;
+    font-size: 0.56rem;
+    font-weight: 700;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google-trust span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google-trust b {
+    color: #3975dc;
+    font-size: 0.64rem;
+  }
+}
+
 // ── Page ─────────────────────────────────────────────────────────────────────
 .terp-login {
   --ink: #{$ink};
@@ -3915,6 +4121,162 @@ $bp-xl: 1280px; // centred page, roomier gutters
 }
 
 @media (min-width: $bp-lg) {
+  .terp-login.terp-login--setup .terp-login__project {
+    width: min(100%, 330px);
+    max-width: 330px;
+    padding: 0.22rem;
+    border-radius: 10px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-select {
+    min-height: 31px;
+    gap: 0.36rem;
+    padding-inline: 0.2rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project .terp-login__project-icon {
+    flex-basis: 27px;
+    width: 27px;
+    height: 27px;
+    border-radius: 7px;
+    font-size: 0.7rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project .terp-login__project-copy b {
+    font-size: 0.72rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project .terp-login__project-copy small {
+    margin-top: 0.04rem;
+    font-size: 0.58rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project .terp-login__check {
+    width: 21px;
+    height: 21px;
+    font-size: 0.64rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project .terp-login__package {
+    gap: 0.12rem;
+    margin: 0.18rem 0.2rem 0;
+    padding-top: 0.2rem;
+    font-size: 0.54rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project .terp-login__package select {
+    width: min(100%, 240px);
+    min-height: 25px;
+    padding: 0.12rem 1.3rem 0.12rem 0.38rem;
+    border-radius: 6px;
+    background-position: right 0.38rem center;
+    background-size: 7px 4px;
+    font-size: 0.66rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__back--top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    margin: 0 0 0.55rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #dbe5f3;
+    border-radius: 7px;
+    background: #fff;
+    color: #49617d;
+    font-size: 0.64rem;
+    font-weight: 700;
+  }
+
+  .terp-login.terp-login--setup .terp-login__back--top:hover {
+    border-color: #9bbcf1;
+    color: #245bd7;
+  }
+
+  .terp-login.terp-login--setup .terp-login__workspace-card {
+    margin: 0 0 0.65rem;
+    padding: 0.62rem 0.78rem;
+    border: 1px solid #dce9e1;
+    border-radius: 12px;
+    background: #f7fcf9;
+  }
+
+  .terp-login.terp-login--setup .terp-login__workspace-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__workspace-card-heading small {
+    display: block;
+    margin-bottom: 0.12rem;
+    color: #5b8f73;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .terp-login.terp-login--setup .terp-login__workspace-card-heading b {
+    color: #17653f;
+    font-size: 0.78rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__workspace-card-heading span {
+    flex: 0 0 auto;
+    padding: 0.28rem 0.48rem;
+    border: 1px solid #cdebd8;
+    border-radius: 999px;
+    background: #e8f8ed;
+    color: #278352;
+    font-size: 0.62rem;
+    font-weight: 800;
+  }
+
+  .terp-login.terp-login--setup .terp-login__workspace-projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+    margin-top: 0.48rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__workspace-projects span {
+    padding: 0.25rem 0.48rem;
+    border: 1px solid #d4eadc;
+    border-radius: 999px;
+    background: #fff;
+    color: #44745c;
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
+
+  .terp-login.terp-login--setup .terp-login__workspace-empty {
+    display: block;
+    margin-top: 0.35rem;
+    color: #6f8a79;
+    font-size: 0.64rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__workspace--top {
+    margin: 0 0 0.65rem;
+    padding: 0.58rem 0.78rem;
+    border-radius: 11px;
+    font-size: 0.72rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__workspace--top b {
+    display: block;
+    font-size: 0.78rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__workspace--top small {
+    display: block;
+    margin-top: 0.18rem;
+    font-size: 0.64rem;
+    line-height: 1.35;
+  }
+
   .terp-login.terp-login--setup .terp-login__back--wizard {
     flex: 0 0 auto;
     min-height: 28px;
@@ -3926,6 +4288,97 @@ $bp-xl: 1280px; // centred page, roomier gutters
     color: #49617d;
     font-size: 0.64rem;
     font-weight: 700;
+  }
+}
+
+@media (min-width: $bp-lg) {
+  .terp-login:not(.terp-login--setup) .terp-login__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-screen {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 1.25rem 1.5rem 2rem;
+    isolation: isolate;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-screen::before {
+    position: absolute;
+    right: -5rem;
+    bottom: -8rem;
+    z-index: -1;
+    width: 22rem;
+    height: 22rem;
+    border: 1px solid rgba(74, 130, 235, 0.12);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(225, 237, 255, 0.72), rgba(255, 255, 255, 0) 68%);
+    content: "";
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-screen > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__auth-screen h3 {
+    margin-top: 0.85rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__google {
+    width: min(100%, 520px);
+    margin-top: 1rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__privacy {
+    margin-top: 0.8rem;
+  }
+}
+
+@media (min-width: $bp-lg) {
+  .terp-login.terp-login--setup .terp-login__project-menu {
+    padding: 0.28rem;
+    border-radius: 11px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-option {
+    min-height: 42px;
+    gap: 0.45rem;
+    padding: 0.28rem 0.38rem;
+    border-radius: 8px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-option .terp-login__project-icon {
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    font-size: 0.7rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-option .terp-login__project-copy b {
+    font-size: 0.72rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-option .terp-login__project-copy small {
+    margin-top: 0.04rem;
+    font-size: 0.58rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__option-check {
+    flex-basis: 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    font-size: 0.68rem;
   }
 }
 

@@ -1452,7 +1452,7 @@ export default function Nav() {
         </nav>
 
         <div className="nav__right">
-          <Link className="nav__terp-login" to="/t-erp-login">
+          <Link className="nav__terp-login" to="/t-erp-login?fresh=1">
             Free Trail
 
             <svg
@@ -1578,7 +1578,7 @@ export default function Nav() {
               ))}
 
               <li className="nav__mobile-item nav__mobile-item--login">
-                <Link className="nav__mobile-login" to="/t-erp-login" onClick={closeMobileNav}>
+                <Link className="nav__mobile-login" to="/t-erp-login?fresh=1" onClick={closeMobileNav}>
                   Book a free demo
                 </Link>
               </li>
