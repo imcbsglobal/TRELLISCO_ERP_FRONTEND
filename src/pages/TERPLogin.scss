@@ -2450,6 +2450,188 @@ $bp-xl: 1280px; // centred page, roomier gutters
   background-color: #eaf9f1;
 }
 
+// The catalogue is the only scrollable area when the project picker is open.
+// Keep the page/card fixed so a long product list cannot create browser scroll.
+.terp-login--setup .terp-login__card:has(.terp-login__project-menu) {
+  overflow: visible;
+}
+
+.terp-login--setup .terp-login__project-menu {
+  top: calc(100% + 0.45rem);
+  bottom: auto;
+  max-height: min(260px, calc(100svh - 300px));
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9dbbf0 #eef4ff;
+}
+
+.terp-login--setup .terp-login__project-menu::-webkit-scrollbar {
+  width: 8px;
+}
+
+.terp-login--setup .terp-login__project-menu::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: #eef4ff;
+}
+
+.terp-login--setup .terp-login__project-menu::-webkit-scrollbar-thumb {
+  border: 2px solid #eef4ff;
+  border-radius: 999px;
+  background: #9dbbf0;
+}
+
+// Minimal sizing for the setup card content only.
+@media (min-width: $bp-lg) {
+  .terp-login.terp-login--setup .terp-login__card-head {
+    gap: 0.7rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__card-head p {
+    margin-bottom: 0.05rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  .terp-login.terp-login--setup .terp-login__card-head h2 {
+    font-size: 1.42rem;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  .terp-login.terp-login--setup .terp-login__mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+    font-size: 1.45rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__progress {
+    height: 3px;
+    margin-bottom: 0.75rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status {
+    min-height: 48px;
+    margin: 0.7rem 0 0.8rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 11px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-dot {
+    width: 24px;
+    height: 24px;
+    font-size: 0.8rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status small {
+    font-size: 0.58rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status b {
+    font-size: 0.72rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-next {
+    padding: 0.32rem 0.58rem;
+    font-size: 0.64rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__section {
+    margin-bottom: 0.55rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__section h3 {
+    font-size: 1.38rem;
+    line-height: 1.15;
+  }
+
+  .terp-login.terp-login--setup .terp-login__section p {
+    margin-top: 0.18rem;
+    font-size: 0.74rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__selection-count,
+  .terp-login.terp-login--setup .terp-login__cart-button {
+    font-size: 0.68rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker {
+    margin-bottom: 0.55rem;
+    border-radius: 12px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger {
+    min-height: 48px;
+    gap: 0.55rem;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__picker-symbol {
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger b {
+    font-size: 0.78rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger small {
+    font-size: 0.64rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__picker-chevron {
+    font-size: 0.95rem;
+  }
+
+  // Keep the action visible when several projects are selected.
+  .terp-login.terp-login--setup .terp-login__product-block {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-grid {
+    // Leave a dedicated row for the action below the selected projects.
+    max-height: 200px;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.15rem 0.25rem 0.2rem 0.15rem;
+    scrollbar-width: thin;
+    scrollbar-color: #9dbbf0 #eef4ff;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-grid::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-grid::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: #eef4ff;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-grid::-webkit-scrollbar-thumb {
+    border: 2px solid #eef4ff;
+    border-radius: 999px;
+    background: #9dbbf0;
+  }
+
+  .terp-login.terp-login--setup .terp-login__product-block > .terp-login__next {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    display: flex;
+    visibility: visible;
+    margin-top: 0.65rem;
+  }
+}
+
 .terp-login--setup .terp-login__substep {
   margin-left: auto;
   padding: 0.22rem 0.5rem;
@@ -3029,5 +3211,441 @@ $bp-xl: 1280px; // centred page, roomier gutters
   .terp-login:not(.terp-login--setup) .terp-login__privacy {
     margin-top: 0.2rem;
     font-size: 0.75rem;
+  }
+}
+
+// Product-selection state: keep the same visual proportions as the refined
+// reference while preserving the existing project/cart interactions.
+@media (min-width: $bp-lg) {
+  .terp-login.terp-login--setup {
+    grid-template-columns: minmax(420px, 500px) minmax(680px, 870px);
+    justify-content: center;
+    align-items: stretch;
+    gap: clamp(1.8rem, 3vw, 2.4rem);
+    padding: 2.2rem clamp(2rem, 6vw, 6rem) 2.4rem;
+    background:
+      radial-gradient(900px 520px at 7% 100%, rgba(51, 143, 255, 0.42), transparent 64%),
+      radial-gradient(720px 500px at 103% 0%, rgba(151, 182, 255, 0.42), transparent 66%),
+      linear-gradient(135deg, #eef5ff 0%, #f8fbff 50%, #edf3ff 100%);
+  }
+
+  .terp-login.terp-login--setup::before {
+    display: none;
+  }
+
+  .terp-login.terp-login--setup::after {
+    z-index: -1;
+    inset: auto -10% -24%;
+    height: 42%;
+    opacity: 0.78;
+    background:
+      radial-gradient(72% 120% at 15% 110%, rgba(42, 137, 255, 0.92) 0 42%, transparent 43%),
+      radial-gradient(80% 135% at 88% 120%, rgba(31, 92, 238, 0.95) 0 44%, transparent 45%),
+      linear-gradient(180deg, transparent, rgba(105, 171, 255, 0.25));
+    animation: none;
+  }
+
+  .terp-login.terp-login--setup .terp-login__intro {
+    position: relative;
+    top: auto;
+    width: 100%;
+    max-width: none;
+    min-height: 670px;
+    padding: 2.35rem 2.45rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 32px;
+    background:
+      radial-gradient(520px 330px at 98% -8%, rgba(114, 185, 255, 0.3), transparent 65%),
+      radial-gradient(400px 320px at 0% 100%, rgba(211, 231, 255, 0.5), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(240, 247, 255, 0.9));
+    box-shadow: 0 22px 48px -28px rgba(27, 75, 146, 0.42), inset 0 1px 0 #fff;
+    backdrop-filter: blur(16px);
+  }
+
+  .terp-login.terp-login--setup .terp-login__intro h1 {
+    max-width: 410px;
+    margin-top: 1.3rem;
+    font-size: clamp(2.3rem, 3.15vw, 3.15rem);
+    line-height: 1.03;
+  }
+
+  .terp-login.terp-login--setup .terp-login__intro > p {
+    max-width: 390px;
+    margin-top: 1rem;
+    color: #344d78;
+    font-size: 1rem;
+    line-height: 1.58;
+  }
+
+  .terp-login.terp-login--setup .terp-login__steps {
+    margin-top: 1.45rem;
+    padding-top: 1.45rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__steps span {
+    min-height: 62px;
+    padding-left: 3.2rem;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  .terp-login.terp-login--setup .terp-login__steps span.is-active {
+    background: linear-gradient(90deg, rgba(185, 216, 255, 0.68), rgba(219, 235, 255, 0.52));
+  }
+
+  .terp-login.terp-login--setup .terp-login__steps b {
+    color: #10254b;
+    font-size: 1.04rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__mascot {
+    width: min(100%, 260px);
+    margin-top: 1.2rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__card {
+    width: 100%;
+    max-width: none;
+    min-height: 670px;
+    padding: 2.35rem 2.5rem 2.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 22px 48px -28px rgba(27, 75, 146, 0.38), inset 0 1px 0 #fff;
+    backdrop-filter: blur(18px);
+  }
+
+  .terp-login.terp-login--setup .terp-login__card-head {
+    margin-bottom: 1.05rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__mark {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    font-size: 2.2rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__card-head p {
+    color: #607296;
+    font-size: 1rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__card-head h2 {
+    font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+    color: #10204a;
+  }
+
+  .terp-login.terp-login--setup .terp-login__progress {
+    height: 5px;
+    background: #e7eefb;
+  }
+
+  .terp-login.terp-login--setup .terp-login__progress span {
+    background: linear-gradient(90deg, #1761f5, #1b8cf8);
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status {
+    min-height: 68px;
+    margin: 1.25rem 0 1.25rem;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid #b7eac4;
+    border-radius: 17px;
+    background: linear-gradient(90deg, #effff1, #e4f9e7);
+    color: #16773c;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-dot {
+    width: 34px;
+    height: 34px;
+    background: #24a848;
+    color: #fff;
+    font-size: 1.15rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status small {
+    color: #168040;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status b {
+    color: #164e31;
+    font-size: 0.95rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-next {
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    background: #d7f7d9;
+    color: #08752d;
+  }
+
+  .terp-login.terp-login--setup .terp-login__section {
+    margin-bottom: 1rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__section h3 {
+    font-size: clamp(1.7rem, 2.7vw, 2.25rem);
+    color: #10204a;
+  }
+
+  .terp-login.terp-login--setup .terp-login__section p {
+    color: #40577f;
+    font-size: 1rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker {
+    border: 1px solid #cbdcff;
+    border-radius: 20px;
+    background: rgba(249, 251, 255, 0.75);
+    box-shadow: 0 9px 20px -17px rgba(42, 98, 215, 0.65);
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger {
+    min-height: 70px;
+    padding: 0.85rem 1.15rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger b {
+    color: #13264d;
+    font-size: 1.05rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger small {
+    color: #53698f;
+    font-size: 0.86rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-option {
+    min-height: 62px;
+    padding: 0.65rem 1rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-grid {
+    gap: 0.7rem;
+  }
+}
+
+// Compact product-selection refinement for smaller desktop windows.
+@media (min-width: $bp-lg) {
+  .terp-login.terp-login--setup {
+    grid-template-columns: minmax(340px, 390px) minmax(600px, 760px);
+    gap: clamp(1.35rem, 2.4vw, 2rem);
+    padding: 1.7rem clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .terp-login.terp-login--setup .terp-login__intro,
+  .terp-login.terp-login--setup .terp-login__card {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .terp-login.terp-login--setup .terp-login__intro {
+    padding: 1.7rem 1.8rem 1.4rem;
+    border-radius: 26px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__intro h1 {
+    max-width: 320px;
+    margin-top: 0.9rem;
+    font-size: clamp(1.9rem, 2.5vw, 2.45rem);
+  }
+
+  .terp-login.terp-login--setup .terp-login__intro > p {
+    max-width: 320px;
+    margin-top: 0.7rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .terp-login.terp-login--setup .terp-login__steps {
+    margin-top: 0.95rem;
+    padding-top: 0.95rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__steps span {
+    min-height: 48px;
+    padding-left: 2.55rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__steps b {
+    font-size: 0.86rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__steps span::before {
+    left: 0.3rem;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__steps span:not(:last-child)::after {
+    left: 0.95rem;
+    top: calc(50% + 12px);
+  }
+
+  .terp-login.terp-login--setup .terp-login__mascot {
+    width: min(100%, 185px);
+    margin-top: 0.6rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__card {
+    padding: 1.7rem 1.8rem 1.5rem;
+    border-radius: 26px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__card-head {
+    margin-bottom: 0.75rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__mark {
+    width: 54px;
+    height: 54px;
+    border-radius: 13px;
+    font-size: 1.75rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__card-head p {
+    font-size: 0.82rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__card-head h2 {
+    font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+  }
+
+  .terp-login.terp-login--setup .terp-login__progress {
+    height: 4px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status {
+    min-height: 56px;
+    margin: 0.9rem 0 0.9rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 14px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-dot {
+    width: 28px;
+    height: 28px;
+    font-size: 0.95rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status small {
+    font-size: 0.66rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-status b {
+    font-size: 0.8rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__flow-next {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.72rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__section {
+    margin-bottom: 0.7rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__section h3 {
+    font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  }
+
+  .terp-login.terp-login--setup .terp-login__section p {
+    font-size: 0.86rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker {
+    border-radius: 15px;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger {
+    min-height: 58px;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger b {
+    font-size: 0.9rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-picker-trigger small {
+    font-size: 0.74rem;
+  }
+
+  .terp-login.terp-login--setup .terp-login__project-option {
+    min-height: 50px;
+    padding: 0.45rem 0.7rem;
+  }
+}
+
+// Shared fixed brand panel: the left card stays identical on login and setup.
+@media (min-width: $bp-lg) {
+  .terp-login:not(.terp-login--setup),
+  .terp-login.terp-login--setup {
+    height: 100svh;
+    min-height: 0;
+    width: 100%;
+    max-width: 100vw;
+    overflow: hidden;
+    grid-template-columns: 390px minmax(600px, 760px);
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__intro,
+  .terp-login.terp-login--setup .terp-login__intro {
+    width: 390px;
+    min-width: 390px;
+    height: min(670px, calc(100svh - 3.4rem));
+    min-height: 0;
+    max-height: calc(100svh - 3.4rem);
+    padding: 1.7rem 1.8rem 1.4rem;
+    border-radius: 26px;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__card,
+  .terp-login.terp-login--setup .terp-login__card {
+    min-height: 0;
+    height: min(670px, calc(100svh - 3.4rem));
+    max-height: calc(100svh - 3.4rem);
+    overflow: hidden;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__intro h1,
+  .terp-login.terp-login--setup .terp-login__intro h1 {
+    max-width: 320px;
+    margin-top: 0.9rem;
+    font-size: clamp(1.9rem, 2.5vw, 2.45rem);
+    line-height: 1.03;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__intro > p,
+  .terp-login.terp-login--setup .terp-login__intro > p {
+    max-width: 320px;
+    margin-top: 0.7rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__steps,
+  .terp-login.terp-login--setup .terp-login__steps {
+    margin-top: 0.95rem;
+    padding-top: 0.95rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__steps span,
+  .terp-login.terp-login--setup .terp-login__steps span {
+    min-height: 48px;
+    padding-left: 2.55rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__steps b,
+  .terp-login.terp-login--setup .terp-login__steps b {
+    font-size: 0.86rem;
+  }
+
+  .terp-login:not(.terp-login--setup) .terp-login__mascot,
+  .terp-login.terp-login--setup .terp-login__mascot {
+    width: min(100%, 185px);
+    margin-top: 0.6rem;
   }
 }
