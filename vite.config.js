@@ -11,8 +11,10 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/api': {
-        target: 'http://localhost:8000', // <-- change to your Django server's actual host:port
+        // Hosted backend (LIVE data). Use 'http://localhost:8000' for local Django.
+        target: 'https://trelliscoerp.com',
         changeOrigin: true,
+        secure: true,
       },
       // Keep T-ERP requests same-origin during local development so the
       // browser does not block them before the API can return its response.

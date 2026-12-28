@@ -1,5 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 // Blog.scss
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 // ---- shared tokens (matched to Home.scss / Nav.scss) --------------------
 $hero-blue-deep: #050b2e;
@@ -9,19 +9,19 @@ $hero-blue-pale: #1b46f5;
 $hero-glow: rgba(70, 110, 220, 0.35);
 $hero-glow-transparent: rgba(70, 110, 220, 0);
 
-$ink: #241528;
+$ink: #111827;
 $white: #ffffff;
 $panel-bg: #faf9f7;
 
 // light-blue "blueprint" palette used by the redesigned hero + grid
 $sky-bg: #eaf1fb;
-$page-bg: #ffffff;
+$page-bg: #f5f5f5; // same as navbar, home and footer
 $sky-line: rgba(11, 26, 77, 0.09);
 $sky-muted: rgba(20, 30, 60, 0.6);
 
 $radius-lg: 22px;
 $radius-md: 16px;
-$font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+$font-display: 'Inter', 'Segoe UI', system-ui, sans-serif;
 
 // ---- blog hero (light "blueprint" header) --------------------------------
 .blog-hero {
@@ -72,7 +72,7 @@ $font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
   }
 
   &__title {
-    font-weight: 800;
+    font-weight: 600;
     font-size: clamp(2.1rem, 4.2vw, 3.1rem);
     line-height: 1.18;
     letter-spacing: -0.02em;
@@ -250,7 +250,7 @@ $font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
   }
 
   &__title {
-    font-weight: 800;
+    font-weight: 600;
     font-size: clamp(1.25rem, 1.7vw, 1.5rem);
     line-height: 1.3;
     letter-spacing: -0.01em;
@@ -279,206 +279,44 @@ $font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
   }
 }
 
-// ---- comparison section -----------------------------------------------------
-.comparison {
-  background: $sky-bg;
-  padding: 100px 24px 120px;
+// self-contained basics, so these pages don't depend on navbar or footer styles
+.blog-hero,
+.blog-grid {
   font-family: $font-display;
+  -webkit-font-smoothing: antialiased;
 
-  &__inner {
-    max-width: 960px;
-    margin: 0 auto;
-    text-align: center;
-  }
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
 
-  &__eyebrow {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: $hero-blue-pale;
-    margin-bottom: 14px;
-  }
+  h1, h2, h3, h4 { font-family: inherit; }
+}
 
-  &__title {
-    font-weight: 800;
-    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
-    letter-spacing: -0.02em;
-    color: $ink;
-    margin: 0 0 14px;
-  }
+.blog-grid__empty { margin: 0; background: $page-bg; }
+.blog-card:hover { text-decoration: none; color: inherit; }
 
-  &__subtitle {
-    font-size: 1.02rem;
-    line-height: 1.65;
-    color: $sky-muted;
-    max-width: 520px;
-    margin: 0 auto 52px;
-  }
+// faded dot grid, continuing from the navbar
+.blog-hero {
+  position: relative;
+  z-index: 0;
 
-  &__card {
-    background: $white;
-    border-radius: $radius-lg;
-    box-shadow: 0 24px 50px -30px rgba(11, 26, 77, 0.32);
-    overflow: hidden;
-    text-align: left;
-  }
-
-  &__row {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr 1fr 1fr;
-    border-top: 1px solid rgba(11, 26, 77, 0.07);
-    transition: background-color 0.15s ease;
-
-    &:first-child {
-      border-top: none;
-    }
-
-    &--head {
-      background: color-mix(in srgb, $hero-blue-pale 4%, #f7f9fe);
-    }
-
-    &:not(&--head):hover {
-      background: color-mix(in srgb, $hero-blue-pale 3%, white);
-    }
-
-    @media (max-width: 700px) {
-      grid-template-columns: 1fr;
-      row-gap: 6px;
-      padding: 18px 22px;
-    }
-  }
-
-  &__row--head {
-    @media (max-width: 700px) {
-      display: none;
-    }
-  }
-
-  &__cell {
-    padding: 22px 24px;
-    font-size: 0.92rem;
-    line-height: 1.55;
-    color: rgba(36, 21, 40, 0.68);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    .comparison__row--head & {
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: rgba(20, 30, 60, 0.45);
-      padding: 18px 24px;
-    }
-
-    @media (max-width: 700px) {
-      padding: 4px 0;
-    }
-
-    &--label {
-      font-weight: 700;
-      color: $ink;
-
-      @media (max-width: 700px) {
-        font-size: 1rem;
-        padding-bottom: 8px;
-      }
-    }
-
-    &--trellisco {
-      background: color-mix(in srgb, $hero-blue-pale 7%, white);
-      font-weight: 600;
-      color: $ink;
-
-      .comparison__row--head & {
-        color: $hero-blue-pale;
-      }
-
-      @media (max-width: 700px) {
-        background: none;
-      }
-    }
-  }
-
-  &__check {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: $hero-blue-pale;
-    color: $white;
-    box-shadow: 0 4px 10px -4px rgba(27, 70, 245, 0.6);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(rgba(17, 24, 39, 0.13) 1px, transparent 1.4px) 0 0 / 18px 18px;
+    -webkit-mask-image: radial-gradient(ellipse 50% 65% at 50% 0%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 65% at 50% 0%, #000 30%, transparent 100%);
   }
 }
 
-// ---- CTA banner --------------------------------------------------------------
-.blog-cta {
-  background: linear-gradient(135deg, $hero-blue-pale 0%, #0d2bb0 100%);
-  padding: 72px 24px;
-  font-family: $font-display;
+// no posts, loading or error: keep the footer pushed down
+.blog-grid__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 40px 24px 120px;
   text-align: center;
-
-  &__inner {
-    max-width: 560px;
-    margin: 0 auto;
-  }
-
-  &__title {
-    font-weight: 800;
-    font-size: clamp(1.7rem, 3vw, 2.2rem);
-    color: $white;
-    margin: 0 0 12px;
-  }
-
-  &__subtitle {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.85);
-    margin: 0 0 32px;
-  }
-
-  &__actions {
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  &__btn {
-    border: none;
-    border-radius: 999px;
-    padding: 13px 28px;
-    font-family: $font-display;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease;
-
-    &:hover {
-      transform: translateY(-1px);
-    }
-
-    &--primary {
-      background: $white;
-      color: $ink;
-
-      &:hover {
-        background: rgba(255, 255, 255, 0.92);
-      }
-    }
-
-    &--ghost {
-      background: transparent;
-      color: $white;
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
-
-      &:hover {
-        background: rgba(255, 255, 255, 0.12);
-      }
-    }
-  }
 }

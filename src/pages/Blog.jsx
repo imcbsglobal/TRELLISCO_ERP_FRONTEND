@@ -141,126 +141,6 @@ function BlogGrid({ posts }) {
 }
 
 /* ─────────────────────────────────────────────
-   COMPARISON SECTION
-───────────────────────────────────────────── */
-const COMPARISON_ROWS = [
-  {
-    label: 'Setup time',
-    tools: 'Days, per tool',
-    erp: '3\u20136 months',
-    trellisco: 'Under a week',
-  },
-  {
-    label: 'Data across teams',
-    tools: 'Exported and re-entered by hand',
-    erp: 'Centralized, but rigid',
-    trellisco: 'Synced in real time',
-  },
-  {
-    label: 'Pricing',
-    tools: 'A separate bill per tool',
-    erp: 'High minimums, long contracts',
-    trellisco: 'One predictable plan',
-  },
-  {
-    label: 'Customization',
-    tools: 'Limited to what each tool allows',
-    erp: 'Slow, usually needs consultants',
-    trellisco: 'Configurable from the app',
-  },
-  {
-    label: 'Support',
-    tools: 'A different vendor for each issue',
-    erp: 'Ticket queue, long turnaround',
-    trellisco: 'One team, one thread',
-  },
-  {
-    label: 'Onboarding',
-    tools: 'Repeated for every new tool',
-    erp: 'A dedicated project',
-    trellisco: 'Guided, self-serve',
-  },
-]
-
-function CheckIcon() {
-  return (
-    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-      <path
-        d="M3 8.5l3 3 7-7"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-function Comparison() {
-  return (
-    <section className="comparison" id="comparison">
-      <div className="comparison__inner">
-        <span className="comparison__eyebrow">The comparison</span>
-        <h2 className="comparison__title">Trellisco vs. running it in pieces</h2>
-        <p className="comparison__subtitle">
-          {'Point tools and legacy ERPs solve different problems. Here\u2019s where each one tends to land.'}
-        </p>
-
-        <div className="comparison__card">
-          <div className="comparison__table">
-            <div className="comparison__row comparison__row--head">
-              <div className="comparison__cell comparison__cell--label" />
-              <div className="comparison__cell">Point tools</div>
-              <div className="comparison__cell">Legacy ERP</div>
-              <div className="comparison__cell comparison__cell--trellisco">Trellisco</div>
-            </div>
-
-            {COMPARISON_ROWS.map((row) => (
-              <div className="comparison__row" key={row.label}>
-                <div className="comparison__cell comparison__cell--label">{row.label}</div>
-                <div className="comparison__cell">{row.tools}</div>
-                <div className="comparison__cell">{row.erp}</div>
-                <div className="comparison__cell comparison__cell--trellisco">
-                  <span className="comparison__check">
-                    <CheckIcon />
-                  </span>
-                  {row.trellisco}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ─────────────────────────────────────────────
-   CTA BANNER
-───────────────────────────────────────────── */
-function BlogCta() {
-  return (
-    <section className="blog-cta">
-      <div className="blog-cta__inner">
-        <h2 className="blog-cta__title">Ready to run it from one place?</h2>
-        <p className="blog-cta__subtitle">
-          See what Trellisco looks like for your team, no separate tools required.
-        </p>
-        <div className="blog-cta__actions">
-          <button type="button" className="blog-cta__btn blog-cta__btn--primary">
-            Try it for free
-          </button>
-          <button type="button" className="blog-cta__btn blog-cta__btn--ghost">
-            Chat with sales
-          </button>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ─────────────────────────────────────────────
    PAGE
 ───────────────────────────────────────────── */
 function Blog() {
@@ -310,8 +190,6 @@ function Blog() {
         <BlogGrid posts={filteredPosts} />
       )}
 
-      <Comparison />
-      <BlogCta />
       <Footer />
     </>
   )

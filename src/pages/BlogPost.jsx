@@ -181,14 +181,16 @@ function TableOfContents({ sections, activeId }) {
 
   return (
     <aside className="blog-post__toc">
-      <span className="blog-post__toc-label">On this page</span>
-      <nav>
-        {sections.map((s) => (
-          <a key={s.id} href={`#${s.id}`} className={s.id === activeId ? 'is-active' : ''}>
-            {s.heading}
-          </a>
-        ))}
-      </nav>
+      <div className="blog-post__toc-inner">
+        <span className="blog-post__toc-label">On this page</span>
+        <nav>
+          {sections.map((s) => (
+            <a key={s.id} href={`#${s.id}`} className={s.id === activeId ? 'is-active' : ''}>
+              {s.heading}
+            </a>
+          ))}
+        </nav>
+      </div>
     </aside>
   )
 }

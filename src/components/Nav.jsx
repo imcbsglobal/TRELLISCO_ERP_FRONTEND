@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import TrelliscoLogo from "../assets/Trellisco logo 2.png";
-import HrImg from "../assets/Hr.png";
-// import AssetImg from "../assets/ChatGPT Image Sep 16, 2026, 10_44_40 AM.png"; // hidden
-import ImsImg from "../assets/Cheerful Warehouse Robot Inventory Scene.png";
 import { fetchActiveAnnouncement } from "../api/announcements";
 import AnnouncementText from "./AnnouncementText";
 import "./Nav.scss";
@@ -11,7 +8,7 @@ import "./Nav.scss";
 const PRODUCTS = [
   {
     key: "hrms",
-    name: "Trellisco HRMS",
+    name: "HRMS",
     eyebrow: "Trellisco Suite",
     desc: "Manage employee records, payroll, attendance, leave, and performance reviews from one connected HR platform.",
     accent: "#2f6fed",
@@ -68,7 +65,7 @@ const PRODUCTS = [
   },
   {
     key: "crm",
-    name: "Trellisco CRM",
+    name: " CRM",
     eyebrow: "Trellisco Suite",
     desc: "Track leads, deals, and customer relationships in one pipeline built for fast-moving sales teams.",
     accent: "#1a5690",
@@ -184,7 +181,7 @@ const PRODUCTS = [
   */
   {
     key: "ims",
-    name: "Trellisco IMS",
+    name: "Inventory ",
     eyebrow: "Trellisco Suite",
     desc: "Track stock, purchases, and suppliers across every warehouse and store from one inventory management system.",
     accent: "#0891b2",
@@ -533,7 +530,6 @@ const GROUPS = [
   {
     key: "trellisco",
     label: "Trellisco",
-    slogan: "Comprehensive HR Management, Simplified.",
     tagline: "Integrated suite for modern businesses",
     logo: TrelliscoLogo,
     // items: ["hrms", "crm", "asset", "ims"], // CRM & Asset hidden
@@ -549,18 +545,11 @@ const getGroup = (key) =>
 
 const IMAGE_ONLY_PANELS = {};
 
-const PREVIEW_IMAGES = {
-  hrms: HrImg,
-  // asset: AssetImg, // Trellis Asset hidden
-  ims: ImsImg,
-};
-
 const NAV_LINKS = [
   { label: "Home", key: "home", path: "/" },
   { label: "Products", key: "products", hasMega: true },
   { label: "Blog", key: "blog", path: "/blog" },
-  { label: "Partners", key: "partners" },
-  { label: "Resources", key: "resources" },
+  { label: "Contact Us", key: "contact", path: "/contact" },
 ];
 
 function ChevronRight({ className, width = 10, height = 8 }) {
@@ -1453,7 +1442,7 @@ export default function Nav() {
 
         <div className="nav__right">
           <Link className="nav__terp-login" to="/t-erp-login?fresh=1">
-            Free Trail
+            Free Trial
 
             <svg
               viewBox="0 0 12 8"
@@ -1471,24 +1460,6 @@ export default function Nav() {
             </svg>
           </Link>
 
-          <Link className="nav__contact" to="/contact">
-            Contact Us
-
-            <svg
-              viewBox="0 0 12 8"
-              width="12"
-              height="8"
-            >
-              <path
-                d="M1 4h10M7 1l4 3-4 3"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
         </div>
       </div>
 
@@ -1579,17 +1550,7 @@ export default function Nav() {
 
               <li className="nav__mobile-item nav__mobile-item--login">
                 <Link className="nav__mobile-login" to="/t-erp-login?fresh=1" onClick={closeMobileNav}>
-                  Book a free demo
-                </Link>
-              </li>
-
-              <li className="nav__mobile-item nav__mobile-item--contact">
-                <Link
-                  className="nav__mobile-contact"
-                  to="/contact"
-                  onClick={closeMobileNav}
-                >
-                  Contact Us
+                  Free Trial
                 </Link>
               </li>
             </ul>
@@ -1660,9 +1621,6 @@ export default function Nav() {
                         <span className="mega__group-label">
                           {g.label}
                         </span>
-                        <span className="mega__group-slogan">
-                          {g.slogan}
-                        </span>
                       </span>
 
                       <ChevronRight className="mega__group-chevron" />
@@ -1715,12 +1673,7 @@ export default function Nav() {
                         style={{
                           "--accent": product.accent,
                         }}
-                        onClick={() => {
-                          setActiveKey(itemKey);
-                          if (product.link && product.link !== "#") {
-                            window.location.href = product.link;
-                          }
-                        }}
+                        onClick={() => setActiveKey(itemKey)}
                       >
                         <span className="mega__subitem-icon">
                           <ProductIcon type={itemKey} />
@@ -1790,9 +1743,8 @@ export default function Nav() {
                     <>
                       <div className="mega__grid">
                         {active.features.map((f, i) => (
-                          <a
+                          <div
                             className="mega__grid-item"
-                            href="#"
                             key={i}
                           >
                             <span
@@ -1829,7 +1781,7 @@ export default function Nav() {
                                 strokeLinejoin="round"
                               />
                             </svg>
-                          </a>
+                          </div>
                         ))}
                       </div>
 
@@ -1858,18 +1810,6 @@ export default function Nav() {
                               strokeLinejoin="round"
                             />
                           </svg>
-                        </a>
-
-                        <a
-                          className="mega__learn-more"
-                          href={active.link || "#"}
-                          style={{
-                            "--accent": active.accent,
-                            borderRadius: 0,
-                          }}
-                        >
-                          Learn more
-                          <ChevronRight />
                         </a>
                       </div>
                     </>
@@ -1915,24 +1855,6 @@ export default function Nav() {
                 </div>
               )}
 
-              {active.features && PREVIEW_IMAGES[active.key] && (
-                <div
-                  className="mega__preview"
-                  aria-hidden="true"
-                >
-                  <div className="mega__preview-shell">
-                    <div className="mega__preview-body">
-                      <div className="mega__preview-image-wrap">
-                        <img
-                          src={PREVIEW_IMAGES[active.key]}
-                          alt={`${active.name} preview`}
-                          className="mega__preview-image"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </div>

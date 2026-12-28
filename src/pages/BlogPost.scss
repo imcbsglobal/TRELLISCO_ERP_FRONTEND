@@ -4,6 +4,8 @@ $blue-pale: #eef2fd;
 $body-text: #5a6478;
 $muted: rgba(18, 23, 44, 0.5);
 $border: rgba(18, 23, 44, 0.08);
+$column: 960px; // shared width: hero, cover, body, related
+$toc-top: 104px; // raise or lower the pinned table of contents here
 $radius-lg: 20px;
 $radius-md: 14px;
 $font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
@@ -16,29 +18,36 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   font-family: $font-display;
   background: #fff;
   color: $ink;
-  overflow-x: hidden;
+  overflow-x: clip; // 'hidden' would break position: sticky
 
   &__hero {
-    padding: 52px 24px 44px;
+    padding: 24px 24px 56px;
+    // same dotted background as the navbar, fading into the white post
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, #f5f5f5 55%, #fff 100%);
 
-    @media (max-width: 1099px) {
-      padding-top: 96px;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(rgba(17, 24, 39, 0.13) 1px, transparent 1.4px) 0 0 / 18px 18px;
+      -webkit-mask-image: radial-gradient(ellipse 50% 90% at 50% 0%, #000 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 50% 90% at 50% 0%, #000 30%, transparent 100%);
     }
-    background: linear-gradient(180deg, #fafbff 0%, #fff 65%);
   }
 
   &__hero-inner {
     position: relative;
-    max-width: 760px;
+    max-width: $column;
     margin: 0 auto;
   }
 
-  // ---- back button: always fixed, stays in view while scrolling ----------
+  // ---- back button: sits above the category tag and scrolls with the page --
   &__back {
-    position: fixed;
-    top: $nav-offset;
-    left: 32px;
-    z-index: 900; // below the navbar + mega menu, but above page content
+    position: relative; // stays in the content column, on top of the dotted bg
+    z-index: 2;
     display: flex;
     width: fit-content;
     align-items: center;
@@ -54,10 +63,18 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
     border: 1.5px solid $border;
     border-radius: 999px;
     padding: 10px 18px 10px 14px;
-    margin: 0;
-    box-shadow: 0 6px 16px -8px rgba(18, 23, 44, 0.25);
+    margin: 0 0 36px;
+    box-shadow: 0 10px 22px -8px rgba(18, 23, 44, 0.3);
     transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease,
       box-shadow 0.15s ease;
+
+    // wide screens: sit in front (left) of the content, level with the category tag
+    @media (min-width: 1400px) {
+      position: absolute;
+      top: 0;
+      right: 100%;
+      margin: 0 clamp(16px, calc(50vw - 690px), 64px) 0 0; // bigger = further left
+    }
 
     svg {
       color: $blue;
@@ -69,14 +86,6 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
       background: $blue-pale;
       box-shadow: 0 8px 18px -10px rgba(18, 23, 44, 0.3);
       text-decoration: none;
-    }
-
-    // tablets / phones: tuck it closer to the corner and make it compact
-    @media (max-width: 1099px) {
-      top: $nav-offset - 8px;
-      left: 12px;
-      font-size: 0.78rem;
-      padding: 8px 14px 8px 11px;
     }
   }
 
@@ -110,7 +119,7 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
     line-height: 1.2;
     letter-spacing: -0.02em;
     color: $ink;
-    margin: 0 0 28px;
+    margin: 0 0 40px;
     overflow-wrap: anywhere;
   }
 
@@ -234,13 +243,14 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 
   &__cover {
     position: relative;
-    max-width: 808px; // same column as hero + body (760 + 2 x 24)
-    margin: 12px auto 0;
+    max-width: $column + 48px; // same column as hero + body
+    margin: 24px auto 0;
     padding: 0 24px 8px;
 
     img {
       width: 100%;
-      max-height: 360px;
+      height: auto;
+      max-height: 560px;
       object-fit: cover;
       border-radius: $radius-lg;
       display: block;
@@ -260,9 +270,9 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   // ---- layout: ONE centered column, same axis as hero + byline ----------
   &__layout {
     position: relative;
-    max-width: 808px; // 760 text column + 2 x 24 padding (matches hero-inner)
+    max-width: $column + 48px; // + 2 x 24 padding (matches hero-inner)
     margin: 0 auto;
-    padding: 48px 24px 0;
+    padding: 72px 24px 0;
   }
 
   // ---- TOC: lives in the left gutter so it never pushes the text off-center
@@ -272,13 +282,20 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
     @media (min-width: 1440px) {
       display: block;
       position: absolute;
-      top: 48px;
+      top: 72px;
       bottom: 0;
       right: 100%;
-      width: 200px;
+      width: 208px;
       margin-right: 8px; // leaves a clean gutter before the text column
-      overflow: hidden;
     }
+  }
+
+  // label + links stick together just under the navbar
+  &__toc-inner {
+    position: sticky;
+    top: $toc-top;
+    max-height: calc(100vh - #{$toc-top} - 16px);
+    overflow-y: auto;
   }
 
   &__toc-label {
@@ -289,22 +306,12 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
     text-transform: uppercase;
     color: $muted;
     margin-bottom: 16px;
-
-    @media (min-width: 1440px) {
-      position: sticky;
-      top: 232px;
-    }
   }
 
   &__toc nav {
     display: flex;
     flex-direction: column;
     border-left: 1px solid $border;
-
-    @media (min-width: 1440px) {
-      position: sticky;
-      top: 264px;
-    }
 
     a {
       padding: 8px 0 8px 16px;
@@ -333,7 +340,7 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   // ---- body column -------------------------------------------------------
   &__body {
     width: 100%;
-    max-width: 760px;
+    max-width: $column;
     margin: 0 auto;
     min-width: 0;
     overflow-wrap: anywhere;
@@ -349,15 +356,15 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
       font-size: 1.4rem;
       line-height: 1.3;
       color: $ink;
-      margin: 40px 0 14px;
-      scroll-margin-top: 32px;
+      margin: 56px 0 20px;
+      scroll-margin-top: $toc-top;
     }
 
     > p {
       font-size: 1rem;
-      line-height: 1.75;
+      line-height: 1.85;
       color: $body-text;
-      margin: 0 0 16px;
+      margin: 0 0 24px;
     }
 
     > .blog-post__lead + h2 {
@@ -369,13 +376,13 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
     font-size: 1.05rem;
     line-height: 1.7;
     color: $body-text;
-    margin: 0 0 32px;
+    margin: 0 0 48px;
   }
 
   // legacy section schema
   &__section {
-    margin-bottom: 40px;
-    scroll-margin-top: 32px;
+    margin-bottom: 56px;
+    scroll-margin-top: $toc-top;
 
     h2 {
       font-weight: 800;
@@ -386,9 +393,9 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 
     p {
       font-size: 1rem;
-      line-height: 1.75;
+      line-height: 1.85;
       color: $body-text;
-      margin: 0 0 14px;
+      margin: 0 0 22px;
 
       &:last-child {
         margin-bottom: 0;
@@ -415,7 +422,7 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
     display: block;
     width: 100%;
     max-width: 100%;
-    margin: 24px 0 32px;
+    margin: 40px 0 48px;
     padding: 0;
 
     figcaption {
@@ -430,7 +437,7 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   &__image {
     img {
       width: 100%;
-      max-height: 380px;
+      max-height: 520px;
       height: auto;
       object-fit: cover;
       display: block;
@@ -461,7 +468,7 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
     background: $blue-pale;
     border-radius: $radius-md;
     padding: 28px 32px 32px 56px;
-    margin: 28px 0 32px;
+    margin: 40px 0 48px;
 
     p {
       font-family: $font-quote;
@@ -496,7 +503,7 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 
   // ---- bullet / numbered lists ------------------------------------------
   &__list {
-    margin: 0 0 24px;
+    margin: 0 0 32px;
     padding-left: 24px;
 
     li {
@@ -570,12 +577,12 @@ $font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   &__related {
     background: #fafbff;
     border-top: 1px solid $border;
-    margin-top: 64px;
-    padding: 48px 24px 72px;
+    margin-top: 96px;
+    padding: 64px 24px 80px;
   }
 
   &__related-inner {
-    max-width: 1040px;
+    max-width: $column;
     margin: 0 auto;
   }
 

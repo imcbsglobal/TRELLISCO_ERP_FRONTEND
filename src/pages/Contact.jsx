@@ -116,14 +116,15 @@ export default function Contact() {
 
       <main className="contact">
         <section className="contact__hero">
-          <span className="contact__kicker">Contact</span>
+          <span className="contact__kicker">We are here to help</span>
           <h1 className="contact__title">Let's talk about your business</h1>
           <p className="contact__subtitle">
-            Have a question about Trellisco HRMS or CRM? Send us a
-            message and our team will get back to you shortly.
+            Have a question about Trellisco? Send us a message and our team
+            will get back to you shortly.
           </p>
         </section>
 
+        <div className="contact__frame">
         <section className="contact__grid">
           <div className="contact__timeline">
             {OFFICES.map((office) => (
@@ -251,8 +252,7 @@ export default function Contact() {
             )}
           </form>
         </section>
-
-       
+        </div>
       </main>
     </>
   );
